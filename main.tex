@@ -1,0 +1,294 @@
+%%
+%% This is file `sample-sigconf.tex',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% samples.dtx  (with options: `all,proceedings,bibtex,sigconf')
+%% 
+%% IMPORTANT NOTICE:
+%% 
+%% For the copyright see the source file.
+%% 
+%% Any modified versions of this file must be renamed
+%% with new filenames distinct from sample-sigconf.tex.
+%% 
+%% For distribution of the original source see the terms
+%% for copying and modification in the file samples.dtx.
+%% 
+%% This generated file may be distributed as long as the
+%% original source files, as listed above, are part of the
+%% same distribution. (The sources need not necessarily be
+%% in the same archive or directory.)
+%%
+%%
+%% Commands for TeXCount
+%TC:macro \cite [option:text,text]
+%TC:macro \citep [option:text,text]
+%TC:macro \citet [option:text,text]
+%TC:envir table 0 1
+%TC:envir table* 0 1
+%TC:envir tabular [ignore] word
+%TC:envir displaymath 0 word
+%TC:envir math 0 word
+%TC:envir comment 0 0
+%%
+%% The first command in your LaTeX source must be the \documentclass
+%% command.
+%%
+%% For submission and review of your manuscript please change the
+%% command to \documentclass[manuscript, screen, review]{acmart}.
+%%
+%% When submitting camera ready or to TAPS, please change the command
+%% to \documentclass[sigconf]{acmart} or whichever template is required
+%% for your publication.
+%%
+%%
+\documentclass[sigconf]{acmart}
+%%
+%% \BibTeX command to typeset BibTeX logo in the docs
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    Bib\TeX}}}
+
+%% Rights management information.  This information is sent to you
+%% when you complete the rights form.  These commands have SAMPLE
+%% values in them; it is your responsibility as an author to replace
+%% the commands and values with those provided to you when you
+%% complete the rights form.
+\setcopyright{acmlicensed}
+\copyrightyear{2018}
+\acmYear{2018}
+\acmDOI{XXXXXXX.XXXXXXX}
+%% These commands are for a PROCEEDINGS abstract or paper.
+\acmConference[Conference acronym 'XX]{Make sure to enter the correct
+  conference title from your rights confirmation email}{June 03--05,
+  2018}{Woodstock, NY}
+%%
+%%  Uncomment \acmBooktitle if the title of the proceedings is different
+%%  from ``Proceedings of ...''!
+%%
+%%\acmBooktitle{Woodstock '18: ACM Symposium on Neural Gaze Detection,
+%%  June 03--05, 2018, Woodstock, NY}
+\acmISBN{978-1-4503-XXXX-X/2018/06}
+
+
+%%
+%% Submission ID.
+%% Use this when submitting an article to a sponsored event. You'll
+%% receive a unique submission ID from the organizers
+%% of the event, and this ID should be used as the parameter to this command.
+%%\acmSubmissionID{123-A56-BU3}
+
+%%
+%% For managing citations, it is recommended to use bibliography
+%% files in BibTeX format.
+%%
+%% You can then either use BibTeX with the ACM-Reference-Format style,
+%% or BibLaTeX with the acmnumeric or acmauthoryear sytles, that include
+%% support for advanced citation of software artefact from the
+%% biblatex-software package, also separatelsigconfy available on CTAN.
+%%
+%% Look at the sample-*-biblatex.tex files for templates showcasing
+%% the biblatex styles.
+%%
+
+%%
+%% The majority of ACM publications use numbered citations and
+%% references.  The command \citestyle{authoryear} switches to the
+%% "author year" style.
+%%
+%% If you are preparing content for an event
+%% sponsored by ACM SIGGRAPH, you must use the "author year" style of
+%% citations and references.
+%% Uncommenting
+%% the next command will enable that style.
+%%\citestyle{acmauthoryear}
+
+% for vertical table
+\usepackage{adjustbox}
+\usepackage{makecell}
+\usepackage[utf8]{inputenc}
+
+% use for checkmark symbols
+\usepackage{bbding}
+
+
+%%
+%% end of the preamble, start of the body of the document source.
+\begin{document}
+
+%%
+%% The "title" command has an optional parameter,
+%% allowing the author to define a "short title" to be used in page headers.
+\title{Analysis of the State of Charging Station Cybersecurity in Germany}
+
+%%
+%% The "author" command and its associated commands are used to define
+%% the authors and their affiliations.
+%% Of note is the shared affiliation of the first two authors, and the
+%% "authornote" and "authornotemark" commands
+%% used to denote shared contribution to the research.
+\author{Jakob L\"{o}w}
+\orcid{0009-0006-7088-8684}
+\affiliation{\institution{Technische Hochschule Ingolstadt}
+\department{Security in Mobility}
+\city{Ingolstadt}
+\country{Germany}}
+\email{jakob.loew@thi.de}
+
+\author{Lukas Eder}
+\orcid{0009-0009-5996-5601}
+\affiliation{\institution{Technische Hochschule Ingolstadt}
+\department{Security in Mobility}
+\city{Ingolstadt}
+\country{Germany}}
+\email{lukas.eder@thi.de}
+
+\author{Alexander Müller}
+\orcid{0000-0002-2871-3905}
+\affiliation{\institution{Technische Hochschule Ingolstadt}
+%\department{Security in Mobility}
+\city{Ingolstadt}
+\country{Germany}}
+%\email{@thi.de}
+
+\author{Hans-Joachim Hof}
+\orcid{0000-0002-6930-9271}
+\affiliation{\institution{Technische Hochschule Ingolstadt}
+\department{Security in Mobility}
+\city{Ingolstadt}
+\country{Germany}}
+\email{hof@thi.de}
+
+
+%%
+%% By default, the full list of authors will be used in the page
+%% headers. Often, this list is too long, and will overlap
+%% other information printed in the page headers. This command allows
+%% the author to define a more concise list
+%% of authors' names for this purpose.
+\renewcommand{\shortauthors}{Trovato et al.}
+
+%%
+%% The abstract is a short summary of the work to be presented in the
+%% article.
+\begin{abstract}
+% TODO
+\end{abstract}
+
+%%
+%% The code below is generated by the tool at http://dl.acm.org/ccs.cfm.
+%% Please copy and paste the code instead of the example below.
+%%
+\begin{CCSXML}
+<ccs2012>
+   <concept>
+       <concept_id>10002978.10003014.10003015</concept_id>
+       <concept_desc>Security and privacy~Security protocols</concept_desc>
+       <concept_significance>500</concept_significance>
+       </concept>
+   <concept>
+       <concept_id>10002978.10003022.10003028</concept_id>
+       <concept_desc>Security and privacy~Domain-specific security and privacy architectures</concept_desc>
+       <concept_significance>500</concept_significance>
+       </concept>
+   <concept>
+       <concept_id>10002978.10002979.10002981.10011602</concept_id>
+       <concept_desc>Security and privacy~Digital signatures</concept_desc>
+       <concept_significance>300</concept_significance>
+       </concept>
+   <concept>
+       <concept_id>10010583.10010662.10010663.10010664</concept_id>
+       <concept_desc>Hardware~Batteries</concept_desc>
+       <concept_significance>100</concept_significance>
+       </concept>
+ </ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Security and privacy~Security protocols}
+\ccsdesc[500]{Security and privacy~Domain-specific security and privacy architectures}
+\ccsdesc[300]{Security and privacy~Digital signatures}
+\ccsdesc[100]{Hardware~Batteries}
+
+%%
+%% Keywords. The author(s) should pick words that accurately describe
+%% the work being presented. Separate the keywords with commas.
+\keywords{Security, Charging, ISO\,15118, Electric Vehicles, Plug and Charge, CCS, Fast Charging, Rapid Charging, TLS}
+%% A "teaser" image appears between the author and affiliation
+%% information and the body of the document, and typically spans the
+%% page.
+
+\iffalse
+\begin{teaserfigure}
+  \includegraphics[width=\textwidth]{sampleteaser}
+  \caption{Seattle Mariners at Spring Training, 2010.}
+  \Description{Enjoying the baseball game from the third-base
+  seats. Ichiro Suzuki preparing to bat.}
+  \label{fig:teaser}
+\end{teaserfigure}
+\fi
+
+\received{03 February 2026}
+%\received[revised]{12 March 2009}
+%\received[accepted]{5 June 2009}
+
+%%
+%% This command processes the author and affiliation and title
+%% information and builds the first part of the formatted document.
+\maketitle
+
+\section{Introduction}
+% TODO give general idea of covering charging station security 
+
+\section{Charging Communication Security Controls} % Jakob
+% TODO; fundamentals section; describe DIN SPEC, ISO15118, TLS use, ...
+
+\section{Electric Vehicle Charge Market} % Jakob
+% TODO
+\subsection{Data Collection} % Jakob
+% TODO describe goingelectric.de
+\subsection{Charging Station Operators} % Jakob
+% TODO operator market share graph
+\subsection{Charging Station Manufacturers} % Jakob
+% TODO manufacturer market share graph
+
+\section{Charging Station Testing Device} % Lukas
+% TODO describe testing device; copy / translate from Alex thesis?
+
+\section{Test Results} % Lukas
+% TODO, insert big result table here
+
+\renewcommand{\arraystretch}{1.7}
+\begin{figure*}
+\centering
+\begin{adjustbox}{rotate=90}
+\begin{tabular}{ l | l l c c c c c c c c }
+Operator & Manufacturer & Model & Market Share & Model Year & DIN SPEC 70121 & ISO 15118-2 & TLS & TLS Extensions & TLS Cipher & \makecell{Certificate \\ Authority} \\ % TODO, do we need more?
+\hline
+EnBW & Alpitronic & HYC 300 & 17\% / 99\% / 55\% & 202x & \CheckmarkBold & \CheckmarkBold & \XSolidBold & - & - & - \\
+% Tesla
+ & ABB & Terra 50 & 17\% / 1\% / 1\% & 202x & \CheckmarkBold & \CheckmarkBold & \XSolidBold & - & - & - \\
+IONITY & ABB & Terra HP CP500 & 4\% / 30\% / 30\% & 202x & \CheckmarkBold & \CheckmarkBold & \CheckmarkBold & none & TODO & Hubject \\
+% NewMotion / Shell Recharge
+% Aral Pulse
+% EWEgo
+% Ladenetz
+% TODO ...
+\end{tabular}
+\end{adjustbox}
+
+\caption{Capability Test Results for various vehicles}
+\label{fig:results}
+\end{figure*}
+
+\section{Discussion}
+% TODO; describe how many % of operators / manufacturers where tested; what/how could improve
+
+\section{Conclusion}
+% TODO, future research, ...
+
+\end{document}
+\endinput
+%%
+%% End of file `sample-sigconf.tex'.
