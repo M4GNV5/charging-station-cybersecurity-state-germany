@@ -61,7 +61,7 @@
 \acmYear{2018}
 \acmDOI{XXXXXXX.XXXXXXX}
 %% These commands are for a PROCEEDINGS abstract or paper.
-\acmConference[Conference acronym 'XX]{Make sure to enter the correct
+\acmConference[Eurosec '26]{Make sure to enter the correct
   conference title from your rights confirmation email}{June 03--05,
   2018}{Woodstock, NY}
 %%
@@ -138,7 +138,7 @@
 \email{jakob.loew@thi.de}
 
 \author{Lukas Eder}
-\orcid{0009-0009-5996-5601}
+%\orcid{0009-0009-5996-5601}
 \affiliation{\institution{Technische Hochschule Ingolstadt}
 \department{Security in Mobility}
 \city{Ingolstadt}
@@ -146,7 +146,7 @@
 \email{lukas.eder@thi.de}
 
 \author{Alexander Müller}
-\orcid{0000-0002-2871-3905}
+%\orcid{0000-0002-2871-3905}
 \affiliation{\institution{Technische Hochschule Ingolstadt}
 %\department{Security in Mobility}
 \city{Ingolstadt}
@@ -168,7 +168,8 @@
 %% other information printed in the page headers. This command allows
 %% the author to define a more concise list
 %% of authors' names for this purpose.
-\renewcommand{\shortauthors}{Trovato et al.}
+%\renewcommand{\shortauthors}{Anon et al.}
+\renewcommand{\shortauthors}{Loew et al.}
 
 %%
 %% The abstract is a short summary of the work to be presented in the
@@ -241,20 +242,209 @@
 \section{Introduction}
 % TODO give general idea of covering charging station security 
 
-\section{Charging Communication Security Controls} % Jakob
+\section{Charging Communication Security} % Jakob
 % TODO; fundamentals section; describe DIN SPEC, ISO15118, TLS use, ...
+\subsection{TLS Communication}
+% TODO certificates, CAs, ...
+
+\subsection{Related Work}
+% current affairs paper
+% ...
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Electric Vehicle Charge Market} % Jakob
-% TODO
+As of December 2025 there are more than 40000 charging points installed in Germany.
+Individually testing the cybersecurity state of each charging point is infeasible.
+Instead our goal is to select specific charging stations to test allowing to extrapolate the results to other charging stations from the same manufacturer or run by the same operator.
+
+Charging stations can have one or more charging points, i.e. can serve one or more vehicles at the same time.
+Additionally charging stations are often part of charging parks.
+Each park is run by one charge point operator (CPO).
+Operators operate multiple parks, resulting in larger operators operating hundreds or even thousands charge points.
+Additionally most CPOs do not manufacture charging stations themselves, but instead buy off-the-shelf models.
+
+Support for cybersecurity controls of charging points requires two key points:
+The charging station itself has to support the cybersecurity control.
+This requirement is usually fulfilled by the manufacturer, resulting in all charging stations of the same model to support the same cybersecurity controls.
+In addition to the charging station, the operator can control which controls are used.
+For example in order to use TLS in charging communication, the operator has to obtain and install certificates in the charging station.
+
+The goal of this section is to identify the market share of chaging station manufacturers as well as operators in germany.
+Testing the cybersecurity controls supported by a given charging station from manufacturer $M$ operated by $O$, the results obtained can be extrapolated to all other charging stations operated by $O$ and manufactured by $M$.
+The following subsections define our methodology on obtaining a charging station market overview using openly available sources.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \subsection{Data Collection} % Jakob
-% TODO describe goingelectric.de
-\subsection{Charging Station Operators} % Jakob
-% TODO operator market share graph
-\subsection{Charging Station Manufacturers} % Jakob
-% TODO manufacturer market share graph
+The proposed extrapolation of charging station tests requires quantified knowledge about charging spots, manufacturers and networks. 
+While official sources, such as the charging station list provided by the federal network agency \cite{bundesnetzagentur_ladekarte_nodate}, exist, these only include operator and connector information, but lack details about the used hardware.
+
+The german website \url{goingelectric.de} hosts a community of electric vehicle enthusiasts including a forum, a wiki and a curated map of charging stations.
+Additionally to charging spot locations, users can also add pictures, and metainformation to each charging spot, such as supported charging power, manufacturer and model.
+While their dataset includes information about some charging points in other countries, its main focus is on charging stations in germany.
+As part of this research we used the official goingelectric API as well as web scraping methods in order to download information about all charging locations, charging stations and charging spots including relevant metainformation.
+
+Since the information about charging station manufacturers and models is added manually by individuals, the data required some manual sanitization.
+For example some charging stations built and operated by Tesla are labeled as \textit{Tesla}, while others are labeled as \textit{Supercharger}.
+Out of 114078 CCS charging spots present on goingelectric.de in December 2025, 44313 (or 39\%) spots are located in germany.
+Out of these 44313 charging spots, another 3364 (or 7.6\%) do not have a charging station manufacturer labeled, leaving 40949 charging spots for analysis.
+
+For each of these charging spots the charging station manufacturer, the model, the CPO operating the charging station, as well as the corresponding charging network was extracted.
+In most cases the charge point operator is identical to the network handling billing of charging sessions.
+However there do exist some networks, which do not operate all charging stations themselves, but allow third parties to register charging stations within their network. %
+% TODO, should be include the below? Or just ignore it?
+The biggest one of them is NewMotion, which used to allow private individuals to register their publicly accessible charging stations allowing others to use their infrastructure and earn a share of the profit.
+While in theory this means charging stations in the NewMotion network could differ in configuration, this mainly applies to slow AC charging stations.
+DC fast charging stations included in the NewMotion network are mainly operated by Shell, which acquired NewMotion in 2021.
+Additionally there are three other charging networks which do not run charging stations themselves, but allow third parties to register stations in their network: \textit{be.energised}, \textit{Ladenetz} and \textit{innogy}.
+None of these networks advertise support for plug and charge, which makes the availability of security controls such as TLS with those charging stations unlikely.
+We later validate this assumption with some of the operators using these networks.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Data Summary} % Jakob
+The collected data shows a large amount of small and medium sized charging network operators.
+Many traditional companies active in the energy sector, such as EnBW, EWE, allego, innogy, Vattenfall, E.ON and TEAG, invested in electric vehicle charging market.
+Automotive players are also among the top charging network operators including Tesla, Volkswagen as Elli and various other carmakers through IONITY.
+Retail chains such as Lidl, Aldi, Kaufland and Edeka build up charging stations at their existing locations, in order to increase revenue with their main business.
+Lastly players coming from fossil energies, such as Aral and Shell through NewMotion, are also among the top charging networks in Germany.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.99\linewidth]{pictures/networks_0.01_to_1_spots}
+    \caption{Charging Network Market Share}
+    \label{fig:manufacturers}
+\end{figure}
+
+Regarding charging station manufacturers the collected data shows nearly 66\% or two of three CCS charging points belong to charging stations manufactured by the same manufacturer: \textit{Alpitronic}.
+Both \textit{ABB} and \textit{Tesla} have around 10\% market share in regards to installed charge points in Germany.
+The remaining 13.6\% are split among multiple smaller manufacturers.
+Figure \ref{fig:manufacturers} shows an overview of the charging point market share of all CCS charging points in Germany.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.99\linewidth]{pictures/manufacturers_0.01_to_1_spots}
+    \caption{Charging Station Manufacturers Market Share}
+    \label{fig:manufacturers}
+\end{figure}
+
+Many charge point operators almost exclusivly use \textit{Alpitronic} charging stations.
+As shown in figure \ref{fig:network_manufacturers}, four of the five leading charging networks use Alpitronic charging stations for more than 90\% of their charging spots, with the fifth one being Tesla, which build their charging stations themselves.
+This fact makes it easier for the planned security analysis of charging station security in germany.
+
+%TODO figure too wide? remove manufacturer spots count?
+\begin{figure}[ht]
+    \begin{tabular}{l c c l c c}
+Network & Spots & Spots (\%) & Manufacturer & Spots (\%) \\
+\hline
+enbw & 7593 & 18.5 & alpitronic  & 96.1 \\
+& & & abb & 3.0 \\
+%& & & others & 0.9 \\
+tesla & 3770 & 9.2 & tesla  & 100.0 \\
+aral & 2887 & 7.1 & alpitronic  & 92.8 \\
+& & & volkswagen & 6.9 \\
+%& & & others & 0.3 \\
+ewe & 1999 & 4.9 & alpitronic  & 99.3 \\
+%& & & others & 0.7 \\
+allego & 1860 & 4.5 & alpitronic  & 95.3 \\
+& & & efacec & 4.2 \\
+%& & & others & 0.5 \\
+pfalzwerke & 1662 & 4.1 & alpitronic  & 82.9 \\
+& & & enercharge & 8.1 \\
+& & & abb & 6.5 \\
+& & & siemens & 2.2 \\
+%& & & others & 0.4 \\
+newmotion & 1573 & 3.8 & alpitronic  & 59.8 \\
+& & & abb & 35.0 \\
+& & & volkswagen & 5.0 \\
+%& & & others & 0.3 \\
+be.energised & 1454 & 3.6 & alpitronic  & 67.6 \\
+& & & ads-tec & 13.3 \\
+& & & compleo & 6.5 \\
+& & & abb & 6.1 \\
+& & & ekoenergetyka & 1.1 \\
+%& & & others & 5.4 \\
+ionity & 1363 & 3.3 & tritium  & 48.3 \\
+& & & abb & 32.9 \\
+& & & alpitronic & 18.8 \\
+ladenetz & 1355 & 3.3 & alpitronic  & 58.2 \\
+& & & compleo & 15.9 \\
+& & & abb & 8.7 \\
+& & & enercharge & 7.7 \\
+& & & ads-tec & 4.0 \\
+& & & siemens & 2.0 \\
+& & & delta & 1.0 \\
+%& & & others & 2.5 \\
+\iffalse %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+lidl & 987 & 2.4 & abb  & 79.2 \\
+& & & circontrol & 12.1 \\
+& & & ekoenergetyka & 7.5 \\
+& & & compleo & 1.1 \\
+& & & others & 0.1 \\
+elli & 936 & 2.3 & compleo  & 95.7 \\
+& & & alpitronic & 4.0 \\
+& & & others & 0.3 \\
+e.on & 911 & 2.2 & alpitronic  & 79.8 \\
+& & & abb & 13.7 \\
+& & & efacec & 5.2 \\
+& & & others & 1.3 \\
+mer & 825 & 2.0 & alpitronic  & 90.8 \\
+& & & delta & 3.3 \\
+& & & efacec & 2.3 \\
+& & & abb & 1.2 \\
+& & & compleo & 1.1 \\
+& & & others & 1.3 \\
+aldi & 821 & 2.0 & alpitronic  & 98.8 \\
+& & & efacec & 1.2 \\
+kaufland & 693 & 1.7 & abb  & 92.4 \\
+& & & ekoenergetyka & 5.9 \\
+& & & circontrol & 1.7 \\
+teag & 679 & 1.7 & alpitronic  & 98.5 \\
+& & & others & 1.5 \\
+vattenfall & 621 & 1.5 & abb  & 99.8 \\
+& & & others & 0.2 \\
+innogy & 537 & 1.3 & alpitronic  & 42.1 \\
+& & & numbat & 19.4 \\
+& & & efacec & 10.4 \\
+& & & delta & 9.9 \\
+& & & compleo & 9.5 \\
+& & & ads-tec & 5.6 \\
+& & & others & 3.2 \\
+citywatt & 512 & 1.3 & alpitronic  & 97.1 \\
+& & & abb & 1.6 \\
+& & & others & 1.4 \\
+edeka & 440 & 1.1 & compleo  & 84.1 \\
+& & & alpitronic & 14.5 \\
+& & & ekoenergetyka & 1.4 \\
+\fi
+    \end{tabular}
+    \caption{Charging Station Manufacturers per Network}
+    \label{fig:network_manufacturers}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Charging Station Testing Device} % Lukas
 % TODO describe testing device; copy / translate from Alex thesis?
+\subsection{Hardware Setup}
+The hardware setup of the developed testing device is designed to be portable and is emulating the EV side required for charging communication analysis. The system can be operated in a fully mobile manner, requiring only the test device itself and an external power bank, which enables flexible deployment independent of fixed laboratory infrastructure.
+
+A Raspberry Pi Zero 2 W serves as the central processing unit of the test device. It executes the complete communication logic and is responsible for recording and logging all exchanged data. To enable HomePlug Green PHY (HPGP) power line communication, a Codico RED-BEET-EVAL-BOARD-E 2.0 power line modem is integrated into the system. The modem is electrically connected to the Raspberry Pi via an existing SPI interface and a power connection, providing a compact and efficient communication link between both components.
+
+The physical interface to the EVSE is realized using a modified Type 2 charging cable. Since the test device is exclusively intended for communication analysis, no DC power contacts are required. The communication process is intentionally terminated before the EVSE would enable any power transfer, thereby ensuring that no voltage is applied during operation.
+
+Within the Type 2 connector, a set of resistors combined with switches is implemented to accurately reproduce the different CP-states as specified by the relevant standards. Furthermore, a diode is integrated into the connector to suppress negative voltage components of the PWM signal on the control pilot line. The PP resistor is statically implemented in the connector to represent a fixed cable current rating. The CP and PE conductors are directly connected to the power line communication modem.
+
+Overall, the proposed hardware setup provides a complete emulation of the EV-side communication components required for charging. It is omitting high-power and high-voltage elements. This approach enables a portable analysis of the communication behavior between EV and EVSE in a controlled manner.
+
+\subsection{Software Setup}
+% Lukas
+% Von Oxford paper reused, weil -> Gut strukturiertes Dataset -> lieber dieses erweitern, statt kommplett neues zu bauen 
 
 \section{Test Results} % Lukas
 % TODO, insert big result table here
@@ -278,7 +468,7 @@ IONITY & ABB & Terra HP CP500 & 4\% / 30\% / 30\% & 202x & \CheckmarkBold & \Che
 \end{tabular}
 \end{adjustbox}
 
-\caption{Capability Test Results for various vehicles}
+\caption{Test Results for various charging networks}
 \label{fig:results}
 \end{figure*}
 
@@ -287,6 +477,11 @@ IONITY & ABB & Terra HP CP500 & 4\% / 30\% / 30\% & 202x & \CheckmarkBold & \Che
 
 \section{Conclusion}
 % TODO, future research, ...
+
+%\printbibliography
+%\bibliographystyle{plain}
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
 
 \end{document}
 \endinput
