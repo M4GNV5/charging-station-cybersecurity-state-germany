@@ -61,9 +61,8 @@
 \acmYear{2018}
 \acmDOI{XXXXXXX.XXXXXXX}
 %% These commands are for a PROCEEDINGS abstract or paper.
-\acmConference[Eurosec '26]{Make sure to enter the correct
-  conference title from your rights confirmation email}{June 03--05,
-  2018}{Woodstock, NY}
+\acmConference[EuroSec '26]{19th European Workshop on Systems Security}{April 27,
+  2026}{Edinburgh, UK}
 %%
 %%  Uncomment \acmBooktitle if the title of the proceedings is different
 %%  from ``Proceedings of ...''!
@@ -112,6 +111,8 @@
 
 % use for checkmark symbols
 \usepackage{bbding}
+
+\usepackage{svg}
 
 
 %%
@@ -175,7 +176,14 @@
 %% The abstract is a short summary of the work to be presented in the
 %% article.
 \begin{abstract}
-% TODO
+Electric vehicles are becoming increasingly popular in Germany and across the globe.
+Together with growing electric vehicle numbers comes a growing demand for fast charging stations.
+Modern charging communication standards ensure smooth charging experiences including automatic payment handling. 
+Cybersecurity of charging communication is crucial in order to ensure reliability and prevent fraud.
+This paper assesses charging station capabilities, security controls and their availability across charging points in Germany.
+With over 40000 fast charging spots available in Germany by December 2025, testing their cybersecurity individually becomes infeasible.
+Instead, this paper first analyses the market share of manufacturers and operators, allowing to selectively test a small amount of charging stations in the second step and extrapolate the results to other charging stations in Germany.
+Using this technique a qualified assessment of the availability and use of security controls in charging communication is given for more than half of all charging stations installed in Germany.
 \end{abstract}
 
 %%
@@ -230,7 +238,7 @@
 \end{teaserfigure}
 \fi
 
-\received{03 February 2026}
+\received{10 February 2026}
 %\received[revised]{12 March 2009}
 %\received[accepted]{5 June 2009}
 
@@ -240,16 +248,56 @@
 \maketitle
 
 \section{Introduction}
-% TODO give general idea of covering charging station security 
+Electric vehicles are gaining increasingly popular in Germany and the rest of the world \cite{noauthor_openevcharts_2025}.
+While many users charge their vehicles at home or at work, on long distance trips, the use of fast charging stations is required in order to minimize break times.
+Fast charging stations require a high level communication to keep the high-power charging process within safe limits preventing the battery from taking damage and degradation.
+While this high level communication allows the use of convenience features, such as automatic digital payment handled by the vehicle and the charging station, it also results in a higher attack surface for charging communication.
+Recent papers have demonstrated the feasibility of man-in-the-middle attacks \cite{dudek_v2g_2019, eder_charging_2025, szakaly_dception_2026} as well as payment fraud \cite{conti_evexchange_2022, loew_pnc_2026} against charging communication.
+While current charging communication standards already include security controls which provide sessions authentication and could prevent such attacks, their use is currently optional.
+There is currently no overview about what percentage of charging stations in the field today actually support these optional security controls.
+The goal of this paper is to asses the current state of charging communication cybersecurity in Germany.
+This includes collecting information about supported protocols as well as security controls for charging stations.
+Combining information from real world tests together with market share information allows to extrapolate findings onto other charging stations manufactured by the same company and run by the same operator.
 
 \section{Charging Communication Security} % Jakob
-% TODO; fundamentals section; describe DIN SPEC, ISO15118, TLS use, ...
-\subsection{TLS Communication}
+In order to charge an electric vehicle, AC power from the grid has to be converted to an adequate DC voltage for charging the vehicle battery.
+In addition safety parameters such as maximum current, temperature constraints and voltage limits need to be followed.
+For fast charging stations this AC to DC conversion happens outside of the vehicle, inside the charging station.
+Therefore the vehicle needs to be able to communicate to the charging station and exchange safety parameters.
+
+The leading standard for charging communication in europe is ISO 15118\cite{isoiec_isoiec_2012, isoiec_isoiec_2012-1, isoiec_isoiec_2012_20}.
+The standard is based on other common communication protocols such as powerline communication, IPv6, and transport layer security (TLS).
+Figure \ref{fig:iso15118-osi} shows the communication technology used in ISO 15118 for each of the open systems interconnect (OSI) model layers.
+The initialization steps, namely signal level attenuation characterization (SLAC) and the service discovery protocol (SDP), are crafted specifically for charging communication.
+SLAC is used in order to form a joint powerline network between the vehicle and the charging station.
+Afterwards SDP is used in order to exchange network addresses as well as decide on the optional use of TLS for encrypting the main charging communication.
+Since SLAC messages are transmitted in plain text and SDP messages do not include means of message authentication, the initialization steps of ISO15118 open up the possibilities of misuse scenarios \cite{dudek_v2g_2019, dudek-homeplugav-2015, low_fast_2024, loew_pnc_2026}.
+When both the vehicle and the charging station signal support for TLS, the main charging communication can be authenticated and encrypted using state of the art algorithms.
+When TLS is used, the ISO 15118 standard allows the use of a special certificate based automatic payment scheme.
+In theory the use of TLS prevents potential attackers from impersonating one communication party or eavesdropping the communication.
+
+% TODO: make sure the schematic is readable
+\begin{figure}[ht]
+    \centering
+    \includesvg[width=0.99\linewidth]{pictures/iso15118-osi-detailed-narrow.drawio.svg}
+    \caption{Charging Communication OSI Layer Overview}
+    \label{fig:iso15118-osi}
+    \Description{OSI Layer model for charging communication}
+\end{figure}
+
+%\subsection{TLS Communication}
 % TODO certificates, CAs, ...
 
 \subsection{Related Work}
-% current affairs paper
-% ...
+Previous research has identified numerous shortcomings with security aspects of charging communication \cite{lee_study_2014, bao_threat_2018, low_fast_2024, low_draindead_2025}, ranging from issues in the homeplug layer \cite{dudek-homeplugav-2015, dudek_v2g_2019, baker_losing_2019, kohler_brokenwire_2023, szakaly_short_2025, eder_charging_2025} up to vulnerabilities in the application layer \cite{loew_pnc_2026, conti_evexchange_2022}.
+Latest research has identified shortcomings in the use of TLS and certificates with ISO 15118 allowing for man-in-the-middle attacks as well as plug and charge payment relaying even when transport layer security is used for securing charging communication \cite{szakaly_current_2025, loew_pnc_2026}.
+Many publications propose the use of additional security controls for securing the initialization steps of charging communication \cite{szakaly_short_2025, loew_pnc_2026, dudek-homeplugav-2015}.
+
+While security controls such as the use of transport layer security for authenticating and encrypting charging communication are already present in the standard today, both vehicles and charging stations need to support each security control in order utilize them in a communication session.
+While new security controls could further improve the state of cybersecurity in charging communication, to the best of our knowledge there is no analysis about which security controls are supported and in use by charging stations in the field today.
+
+Szakály et al. \cite{szakaly_current_2025} tested almost 400 charging stations for their supported protocols and security controls, the tested charging stations are more or less randomly picked across different countries in europe without a specific focus on testing stations from all charge point operators or manufacturers.
+Thus while their research gives a good idea of the current cybersecurity state, it does not allow to extrapolate to all charging stations in one region or country.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -258,7 +306,7 @@
 \section{Electric Vehicle Charge Market} % Jakob
 As of December 2025 there are more than 40000 charging points installed in Germany.
 Individually testing the cybersecurity state of each charging point is infeasible.
-Instead our goal is to select specific charging stations to test allowing to extrapolate the results to other charging stations from the same manufacturer or run by the same operator.
+Instead our goal is to select specific charging stations to test allowing to extrapolate the results to other charging stations from the same manufacturer or run by the same charge point operator.
 
 Charging stations can have one or more charging points, i.e. can serve one or more vehicles at the same time.
 Additionally charging stations are often part of charging parks.
@@ -276,10 +324,21 @@ The goal of this section is to identify the market share of chaging station manu
 Testing the cybersecurity controls supported by a given charging station from manufacturer $M$ operated by $O$, the results obtained can be extrapolated to all other charging stations operated by $O$ and manufactured by $M$.
 The following subsections define our methodology on obtaining a charging station market overview using openly available sources.
 
+\iffalse
+\begin{figure}[ht]
+    \centering
+    \includesvg[width=0.99\linewidth]{pictures/charging-participants-scheme.drawio.svg}
+    \caption{Scheme of participants in EV charging infrastructure and operation}
+    \label{fig:iso15118-certs}
+    \Description{Scheme of participants in EV charging infrastructure and operation}
+\end{figure}
+% describe schematic (Lukas)
+\fi
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{Data Collection} % Jakob
-The proposed extrapolation of charging station tests requires quantified knowledge about charging spots, manufacturers and networks. 
+The proposed extrapolation of charging station tests requires quantified knowledge about charging spots, manufacturers and mobility operators. 
 While official sources, such as the charging station list provided by the federal network agency \cite{bundesnetzagentur_ladekarte_nodate}, exist, these only include operator and connector information, but lack details about the used hardware.
 
 The german website \url{goingelectric.de} hosts a community of electric vehicle enthusiasts including a forum, a wiki and a curated map of charging stations.
@@ -292,53 +351,58 @@ For example some charging stations built and operated by Tesla are labeled as \t
 Out of 114078 CCS charging spots present on goingelectric.de in December 2025, 44313 (or 39\%) spots are located in germany.
 Out of these 44313 charging spots, another 3364 (or 7.6\%) do not have a charging station manufacturer labeled, leaving 40949 charging spots for analysis.
 
-For each of these charging spots the charging station manufacturer, the model, the CPO operating the charging station, as well as the corresponding charging network was extracted.
-In most cases the charge point operator is identical to the network handling billing of charging sessions.
-However there do exist some networks, which do not operate all charging stations themselves, but allow third parties to register charging stations within their network. %
+For each of these charging spots the charging station manufacturer, the model, the CPO operating the charging station, as well as the corresponding mobility operator was extracted.
+In most cases the charge point operator is identical to the mobility operator handling billing of charging sessions.
+However there do exist some mobility operators, which do not operate all charging stations themselves, but allow third parties to register charging stations within their network. %
 % TODO, should be include the below? Or just ignore it?
 The biggest one of them is NewMotion, which used to allow private individuals to register their publicly accessible charging stations allowing others to use their infrastructure and earn a share of the profit.
 While in theory this means charging stations in the NewMotion network could differ in configuration, this mainly applies to slow AC charging stations.
 DC fast charging stations included in the NewMotion network are mainly operated by Shell, which acquired NewMotion in 2021.
-Additionally there are three other charging networks which do not run charging stations themselves, but allow third parties to register stations in their network: \textit{be.energised}, \textit{Ladenetz} and \textit{innogy}.
+Additionally there are three other mobility operators which do not run charging stations themselves, but allow third parties to register stations in their network: \textit{be.energised}, \textit{Ladenetz} and \textit{innogy}.
 None of these networks advertise support for plug and charge, which makes the availability of security controls such as TLS with those charging stations unlikely.
-We later validate this assumption with some of the operators using these networks.
+We later validate this assumption with some of the CPOs using these networks.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{Data Summary} % Jakob
-The collected data shows a large amount of small and medium sized charging network operators.
+The collected data shows a large amount of small and medium sized mobility and charge point operators.
 Many traditional companies active in the energy sector, such as EnBW, EWE, allego, innogy, Vattenfall, E.ON and TEAG, invested in electric vehicle charging market.
-Automotive players are also among the top charging network operators including Tesla, Volkswagen as Elli and various other carmakers through IONITY.
+Automotive players are also among the top charge point operators including Tesla, Volkswagen as Elli and various other carmakers through IONITY.
 Retail chains such as Lidl, Aldi, Kaufland and Edeka build up charging stations at their existing locations, in order to increase revenue with their main business.
-Lastly players coming from fossil energies, such as Aral and Shell through NewMotion, are also among the top charging networks in Germany.
+Lastly players coming from fossil energies, such as Aral and Shell through NewMotion, are also among the top mobility operators in Germany.
 
+\iffalse
 \begin{figure}[t]
     \centering
     \includegraphics[width=0.99\linewidth]{pictures/networks_0.01_to_1_spots}
-    \caption{Charging Network Market Share}
-    \label{fig:manufacturers}
+    \caption{Charging Point Operators Market Share}
+    \label{fig:networks}
+    \Description{Pie chart showing the percentage of various charging point operators in germany}
 \end{figure}
+\fi
 
 Regarding charging station manufacturers the collected data shows nearly 66\% or two of three CCS charging points belong to charging stations manufactured by the same manufacturer: \textit{Alpitronic}.
 Both \textit{ABB} and \textit{Tesla} have around 10\% market share in regards to installed charge points in Germany.
 The remaining 13.6\% are split among multiple smaller manufacturers.
 Figure \ref{fig:manufacturers} shows an overview of the charging point market share of all CCS charging points in Germany.
 
+% TODO: enlarge label text size in figure below
 \begin{figure}[t]
     \centering
     \includegraphics[width=0.99\linewidth]{pictures/manufacturers_0.01_to_1_spots}
     \caption{Charging Station Manufacturers Market Share}
     \label{fig:manufacturers}
+    \Description{Pie chart showing the market share of various manufacturers of charging stations for electric vehicles in germany}
 \end{figure}
 
 Many charge point operators almost exclusivly use \textit{Alpitronic} charging stations.
-As shown in figure \ref{fig:network_manufacturers}, four of the five leading charging networks use Alpitronic charging stations for more than 90\% of their charging spots, with the fifth one being Tesla, which build their charging stations themselves.
+As shown in figure \ref{fig:network_manufacturers}, four of the five leading CPOs use Alpitronic charging stations for more than 90\% of their charging spots, with the fifth one being Tesla, which build their charging stations themselves.
 This fact makes it easier for the planned security analysis of charging station security in germany.
 
-%TODO figure too wide? remove manufacturer spots count?
+% TODO: remove MOs - only CPOs are relevant
 \begin{figure}[ht]
     \begin{tabular}{l c c l c c}
-Network & Spots & Spots (\%) & Manufacturer & Spots (\%) \\
+CPOs & Spots & Spots (\%) & Manufacturer & Spots (\%) \\
 \hline
 enbw & 7593 & 18.5 & alpitronic  & 96.1 \\
 & & & abb & 3.0 \\
@@ -423,6 +487,7 @@ edeka & 440 & 1.1 & compleo  & 84.1 \\
     \end{tabular}
     \caption{Charging Station Manufacturers per Network}
     \label{fig:network_manufacturers}
+    \Description{Table showing the market share of various charging networks and their used charging station manufacturers in germany}
 \end{figure}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -430,7 +495,8 @@ edeka & 440 & 1.1 & compleo  & 84.1 \\
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Charging Station Testing Device} % Lukas
-% TODO describe testing device; copy / translate from Alex thesis?
+To analyze the supported communication protocols and security mechanisms of CCS charging stations under real-world conditions, a dedicated charging station testing device was developed. The device is designed to emulate the EV-side communication behavior required for standardized high-level charging communication, while deliberately excluding any energy transfer functionality. This enables systematic, reproducible, and safe measurements of protocol support, TLS availability, and certificate deployment across different EVSEs without interacting with high-voltage components. The following subsections describe the hardware and software architecture of the testing device in detail.
+
 \subsection{Hardware Setup}
 The hardware setup of the developed testing device is designed to be portable and is emulating the EV side required for charging communication analysis. The system can be operated in a fully mobile manner, requiring only the test device itself and an external power bank, which enables flexible deployment independent of fixed laboratory infrastructure.
 
@@ -442,41 +508,122 @@ Within the Type 2 connector, a set of resistors combined with switches is implem
 
 Overall, the proposed hardware setup provides a complete emulation of the EV-side communication components required for charging. It is omitting high-power and high-voltage elements. This approach enables a portable analysis of the communication behavior between EV and EVSE in a controlled manner.
 
+% TODO: add picture of hardeare box?
+
 \subsection{Software Setup}
-% Lukas
-% Von Oxford paper reused, weil -> Gut strukturiertes Dataset -> lieber dieses erweitern, statt kommplett neues zu bauen 
+The charging station testing device implements a vehicle-side simulation of standardized charging communication between an EV and an EVSE for testing purposes. The simulated communication supports DIN SPEC 70121, ISO 15118-2, and ISO 15118-20, thereby enabling a systematic and reproducible assessment of protocol compliance and security-related properties of charging stations.
+
+The software strictly follows the normative communication sequence defined by the standards. This sequence comprises the SLAC coupling procedure, the service discovery protocol, the optional establishment of a secured communication channel using TLS, and the subsequent supported application protocol negotiation. These phases collectively determine the protocol stack, security mechanisms, and application profiles that are supported and selected for a charging session.
+
+To systematically evaluate EVSE behavior under different communication and security configurations, the test process is executed in multiple independent test cycles. In each cycle, the simulated EV advertises a predefined set of communication capabilities and security requirements during the service discovery and protocol negotiation phases. The tested scenarios include:
+\begin{enumerate}
+    \item Service discovery requests that require TLS exclusively, allowing the detection of TLS support and the availability of certificates at EVSE-side % with a following request for ISO15118-20??? 
+    \item Protocol negotiation requests for ISO 15118-2 without the use of TLS
+    \item Protocol negotiation requests without TLS that advertise all supported standards, including DIN SPEC 70121, ISO 15118-2, and ISO 15118-20
+    \item Protocol negotiation requests without TLS that advertise only DIN SPEC 70121
+\end{enumerate}
+
+First point allows the detection of TLS support and the availability of certificates on the EVSE-side. Tests 1, 2 and 4 check for HLC communication protocol availability. Test 3 checks for the EVSE's preferred communication protocol.
+
+All information relevant for protocol selection and security evaluation—including the supported and selected communication standards, the availability of secured communication, and the use of digital certificates—is exchanged during these early stages of the communication process. As no additional information required for the intended analysis is negotiated beyond this point, the test process is deliberately terminated after the successful completion of these steps. This controlled termination ensures that the charging session does not proceed to energy transfer, resulting in the desired behavior that the EVSE does not output charging voltage.
 
 \section{Test Results} % Lukas
-% TODO, insert big result table here
+% write summary of big table: charging stations do support TLS theoretically, but many networks / operators do not enroll certificates
+% certificates need to be trusted by OEMs, which prevents creating new root CAs
+% currently at least four operators known \cite{charin_charin_nodate, hubject_download_nodate, nexusgroup_identities_nodate, irdeto_irdeto_nodate} of which hubject is the only one found in our test results
+% Problem is not only having a root CA trusted by many/all EV manufacturers, but also to get the certificates on the EVSE's.
+% maybe say we need something like letsencrypt? Free and easy accessable Certificates
+
+Table \ref{fig:results} summarizes the observed protocol and security feature support across the analyzed CCS charging stations. As expected for CCS EVSEs, all tested charging stations implement DIN SPEC 70121 while some also support ISO 15118-2. In contrast, the practical use of Transport Layer Security (TLS) is limited. Although ISO 15118-2 allows TLS for secure communication, only a small fraction of the measured charging stations successfully established TLS-protected sessions. In most cases, TLS was either disabled or not operational.
+
+The measurement results suggest that the lack of TLS deployment is not caused by technical limitations of the charging hardware, but by challenges in certificate provisioning and trust management. This conclusion is supported by the observation that charging stations from the same product families and in several cases even newer hardware revisions—exhibited differing TLS behavior. Specifically, EVSE models that did not establish TLS were observed alongside equivalent or older models from the same product line that successfully supported TLS, indicating that hardware capabilities alone do not explain the absence of TLS in practice.
+
+For TLS to be accepted by the vehicle, the EVSE certificate chain must terminate in a root CA trusted by the EV, as seen in Figure \ref{fig:ev-chraging-overview}. This is effectively preventing the use of self-operated or newly created root CAs.
+
+\begin{figure}[ht]
+    \centering
+    \includesvg[width=0.99\linewidth]{pictures/ev-charging-overview.drawio.svg}
+    \caption{Simplified overview of EV charging participants}
+    \label{fig:ev-chraging-overview}
+    \Description{Simplified overview of EV charging participants}
+\end{figure}
+
+At the time of writing, at least four operators of V2G public key infrastructures are known to provide trusted root CAs for ISO 15118 \cite{charin_charin_nodate, hubject_download_nodate, nexusgroup_identities_nodate, irdeto_irdeto_nodate}. However, within our dataset, only certificates issued under the Hubject V2G Root CA were observed. All other stations either operated without TLS or failed to present a certificate.
+
+% XXX: changes by Jakob
+TLS in ISO 15118 is mandatory when using plug and charge.
+Therefore all networks which support plug and charge payment also support TLS.
+Ionity has supported plug and charge since October 2021, however they seem to have updated their chargers built before that, providing them with the certificates required for successful TLS communication.
+Aral on the other hand, appears to not have updated older charging stations in order to make them support TLS and thus plug and charge.
+Charging stations built after their introduction of plug and charge in early 2022 do support TLS.
+However we also tested one charging station manufactured in 2021 lacking support, even though tests with other stations from the same manufacturer and year suggest they could support TLS given an appropriate firmware and configuration is used.
+
+% TODO write about TLS extensions and regnegotiation missing
+
+% XXX: changes by Jakob
+%Finally, we emphasize that this study represents work in progress. In particular, Tesla Supercharger stations could not yet be successfully tested with our testing device, and are therefore excluded from the evaluation. Future measurements will extend the dataset and refine the quantitative analysis.
+
 
 \renewcommand{\arraystretch}{1.7}
 \begin{figure*}
 \centering
 \begin{adjustbox}{rotate=90}
-\begin{tabular}{ l | l l c c c c c c c c }
-Operator & Manufacturer & Model & Market Share & Model Year & DIN SPEC 70121 & ISO 15118-2 & TLS & TLS Extensions & TLS Cipher & \makecell{Certificate \\ Authority} \\ % TODO, do we need more?
+\begin{tabular}{ l c | l c | l c c c c c c c l }
+CPO & CPO \% & OEM & OEM \% & Model & Model \% & Year & DIN SPEC 70121 & ISO 15118-2 & TLS & TLS Extensions & TLS Cipher & \makecell{Certificate \\ Authority} \\ % TODO, do we need more?
 \hline
-EnBW & Alpitronic & HYC 300 & 17\% / 99\% / 55\% & 202x & \CheckmarkBold & \CheckmarkBold & \XSolidBold & - & - & - \\
-% Tesla
- & ABB & Terra 50 & 17\% / 1\% / 1\% & 202x & \CheckmarkBold & \CheckmarkBold & \XSolidBold & - & - & - \\
-IONITY & ABB & Terra HP CP500 & 4\% / 30\% / 30\% & 202x & \CheckmarkBold & \CheckmarkBold & \CheckmarkBold & none & TODO & Hubject \\
-% NewMotion / Shell Recharge
-% Aral Pulse
-% EWEgo
-% Ladenetz
-% TODO ...
+EnBW & 18.5 & Alpitronic & 95.9 & HYC400 & 7.4 & 2021 & \CheckmarkBold & \CheckmarkBold & \XSolidBold & - & - & - \\
+ &  & & & HYC300 & 38.5 & 2023 & \CheckmarkBold & \CheckmarkBold & \XSolidBold & - & - & - \\
+ &  & & & HYC200 & 9.6 & 2023 & \CheckmarkBold & \CheckmarkBold & \XSolidBold & - & - & - \\
+ &  & & & HYC150 & 39.1 & ? & \CheckmarkBold & \CheckmarkBold & \XSolidBold & - & - & - \\
+ &  & ABB & 3.0 & Terra 53 & 3.0 & ? & \CheckmarkBold & \XSolidBold & \XSolidBold & - & - & - \\
+%Tesla & 9.2 & Supercharger & 100 & v4 & 53.1 & ? & \CheckmarkBold & \CheckmarkBold & ? & - & - & - \\
+%& & & & v3 & 46.6 & ? & \CheckmarkBold & \CheckmarkBold & ? & - & - & - \\
+Aral & 7.1 & Alpitronic & 92.8 & HYC300 & 79.3 & 2023 & \CheckmarkBold & \CheckmarkBold & \CheckmarkBold & ? & ? & Hubject \\
+ &  & & & HYC300 & 79.3 & 2021 & \CheckmarkBold & \CheckmarkBold & \XSolidBold & - & - & - \\
+ &  & Compleo & 0.1 & Cito BM 500 & 0.1 & 2020 & \CheckmarkBold & \XSolidBold & \XSolidBold & - & - & - \\
+EWE & 4.9 & Alpitronic & 99.3 & HYC300 & 66.5 & ? & \CheckmarkBold & \CheckmarkBold & \XSolidBold & - & - & - \\
+allego & 4.5 & Alpitronic & 95.2 & HYC300 & 42.8 & ? & \CheckmarkBold & \CheckmarkBold & \CheckmarkBold & ? & ? & Hubject \\
+pfalzwerke & 4.1 & Alpitronic & 82.9 & HYC150 & 34.19 & ? & \CheckmarkBold & \CheckmarkBold & \XSolidBold & - & - & - \\
+Newmotion & 3.8 & Alpitronic & 59.8 & HYC300 & 37.6 & ? & \CheckmarkBold & \CheckmarkBold & \XSolidBold & - & - & - \\
+% TODO be.energised
+IONITY & 3.3 & Tritium & 48.3 & Veefil PK & 46.4 & 2019 & \CheckmarkBold & \CheckmarkBold & \CheckmarkBold & ? & ? & Hubject \\
+ & & ABB & 32.9 & HP CP500 & 27.4 & ? & \CheckmarkBold & \CheckmarkBold & \CheckmarkBold & ? & ? & Hubject \\
+ & & Alpitronic & 18.8 & HYC400 & 18.6 & ? & \CheckmarkBold & \CheckmarkBold & \CheckmarkBold & ? & ? & Hubject \\
+Lidl & 2.4 & ABB & 79.2 & Terra 60 & 61.7 & ? & \CheckmarkBold & \CheckmarkBold & \XSolidBold & - & - & - \\
+Mer & 2.0 & Alpitronic & 90.8 & HYC150 & 6.4 & ? & \CheckmarkBold & \CheckmarkBold & \CheckmarkBold & ? & ? & Hubject \\
+Aldi & 2.0 & Alpitronic & 98.8 & HYC150 & 54.9 & ? & \CheckmarkBold & \CheckmarkBold & \XSolidBold & - & - & - \\
+Kaufland & 1.7 & ABB & 92.4 & Terra 54 & 32.8 & ? & \CheckmarkBold & \CheckmarkBold & \XSolidBold & - & - & - \\
+Edeka & 1.1 & Compleo & 84.1 & Cito BM 500 & 76.6 & ? & \CheckmarkBold & \XSolidBold & \XSolidBold & - & - & - \\
+fastned & 0.8 & Alpitronic & 100 & HYC300 & 49.6 & ? & \CheckmarkBold & \CheckmarkBold & \XSolidBold & - & - & - \\
+Circle K     & 0.7 & ABB & 65.0 & HP CP500 & 62.9 & ? & \CheckmarkBold & \XSolidBold & \XSolidBold & - & - & - \\
+\hline
+% 18.5 + 9.2 + 7.1 + 4.9 + 4.5 + 4.1 + 3.8 + 3.3 + 2 + 2.4 + 2 + 1.7 + 1.1 + 0.8 + 0.7 = 66.1 (56.9 without tesla)
+\textbf{Sum (\%)} & 56.9 & & & & & & 100\% \\  % 66.1 \\ % TODO sum
 \end{tabular}
-\end{adjustbox}
 
-\caption{Test Results for various charging networks}
+\end{adjustbox}
+\caption{Test Results for various CPOs}
 \label{fig:results}
+\Description{Test results showing the test results for different CPOs and charging stations}
 \end{figure*}
 
-\section{Discussion}
+% \section{Discussion} % Do we need this section? could be integrated into conclusion
 % TODO; describe how many % of operators / manufacturers where tested; what/how could improve
 
 \section{Conclusion}
+Our research shows a significant lack in support for security controls of chargers in the field today.
+While current research continues to identify vulnerabilities and shortcomings in charging communication, suggesting new security controls in order to prevent attacks, in reality most chargers do not support basic authentication or encryption.
+We believe the current state of cybersecurity in charging communication to be similar to the web years ago.
+Making TLS mandatory for all charging sessions could improve confidentiality and integrity of charging communication.
+Similar to the service provided by Let's Encrypt we believe an easy, automatic and free way to obtain certificates could significantly speed up the enrollment of authentication and encryption in charging communication.
+Additionally an approach like this could help bringing secure by default practices to charging communication, rather than requiring network operators to manually obtain and configure each charging station individually.
+
+Future research could evaluate current certificate distribution techniques and evaluate how an certificate enrollment process similar to the automatic certificate management environment (ACME) used for web servers could be integrated into the charging ecosystem.
 % TODO, future research, ...
+
+\section*{Acknowledgment}
+%\textit{redacted for anonymized version}
+This work was created in the research project \enquote{Elektromobiles Sicheres Laden} (ESiLa) funded by the Bavarian Ministry of Economic Affairs, Regional Development and Energy under grant DIK0512/01.
 
 %\printbibliography
 %\bibliographystyle{plain}
