@@ -178,12 +178,14 @@
 \begin{abstract}
 Electric vehicles are becoming increasingly popular in Germany and across the globe.
 Together with growing electric vehicle numbers comes a growing demand for fast charging stations.
-Modern charging communication standards ensure smooth charging experiences including automatic payment handling. 
-Cybersecurity of charging communication is crucial in order to ensure reliability and prevent fraud.
+Modern charging communication standards ensure smooth charging experiences including automatic payment handling.
+To ensure reliability and prevent fraud, cybersecurity of charging communication is crucial.
 This paper assesses charging station capabilities, security controls and their availability across charging points in Germany.
 With over 40000 fast charging spots available in Germany by December 2025, testing their cybersecurity individually becomes infeasible.
-Instead, this paper first analyses the market share of manufacturers and operators, allowing to selectively test a small amount of charging stations in the second step and extrapolate the results to other charging stations in Germany.
-Using this technique a qualified assessment of the availability and use of security controls in charging communication is given for more than half of all charging stations installed in Germany.
+Instead this paper uses an extrapolation based approach, testing a relatively small amount of charging stations, but extrapolating the results to other stations from the same manufacturer and operator.
+A market analysis of all charging stations present in germany in December 2025 is performed.
+The acquired data is then used in order to select specific charging stations to test, allowing to extrapolate the test results.
+Using this technique a qualified assessment of the availability and use of security controls in charging communication is given for more than half of all charging stations in Germany.
 \end{abstract}
 
 %%
@@ -255,9 +257,22 @@ While this high level communication allows the use of convenience features, such
 Recent papers have demonstrated the feasibility of man-in-the-middle attacks \cite{dudek_v2g_2019, eder_charging_2025, szakaly_dception_2026} as well as payment fraud \cite{conti_evexchange_2022, loew_pnc_2026} against charging communication.
 While current charging communication standards already include security controls which provide sessions authentication and could prevent such attacks, their use is currently optional.
 There is currently no overview about what percentage of charging stations in the field today actually support these optional security controls.
-The goal of this paper is to asses the current state of charging communication cybersecurity in Germany.
-This includes collecting information about supported protocols as well as security controls for charging stations.
-Combining information from real world tests together with market share information allows to extrapolate findings onto other charging stations manufactured by the same company and run by the same operator.
+
+Support for cybersecurity controls of charging points requires two key points:
+The charging station itself has to support the cybersecurity control.
+This requirement is usually fulfilled by the manufacturer, resulting in all charging stations of the same model to support the same cybersecurity controls.
+In addition to the charging station, the operator can control which features are used.
+For example in order to use TLS in charging communication, the operator has to obtain and install certificates in the charging station.
+
+As of December 2025 there are more than 40000 charging points installed in Germany.
+Individually testing the cybersecurity state of each charging point is infeasible.
+Instead our goal is to select specific charging stations to test allowing to extrapolate the results to other charging stations from the same manufacturer or run by the same charge point operator.
+Ultimately two charging stations manufactured by the same company are only expected to support the same security controls when also operated, and thus configured, by the same operator.
+Two stations from different manufacturers but run by the same operator are likely to support a given security control, but only if both manufacturers support this specific feature.
+
+By performing a market analysis, specific charging stations can be selected in order to maximize the total coverage of operator and manufacturer pairs.
+This allows to get a better understanding of the current state of charging communication cybersecurity across Germany, rather than just a small amount of tested charging stations.
+While this paper focuses on Germany, the same methodology and tooling can be applied to other countries or regions in order to evaluate the state of cybersecurity there.
 
 \section{Charging Communication Security} % Jakob
 In order to charge an electric vehicle, AC power from the grid has to be converted to an adequate DC voltage for charging the vehicle battery.
@@ -290,7 +305,7 @@ In theory the use of TLS prevents potential attackers from impersonating one com
 
 \subsection{Related Work}
 Previous research has identified numerous shortcomings with security aspects of charging communication \cite{lee_study_2014, bao_threat_2018, low_fast_2024, low_draindead_2025}, ranging from issues in the homeplug layer \cite{dudek-homeplugav-2015, dudek_v2g_2019, baker_losing_2019, kohler_brokenwire_2023, szakaly_short_2025, eder_charging_2025} up to vulnerabilities in the application layer \cite{loew_pnc_2026, conti_evexchange_2022}.
-Latest research has identified shortcomings in the use of TLS and certificates with ISO 15118 allowing for man-in-the-middle attacks as well as plug and charge payment relaying even when transport layer security is used for securing charging communication \cite{szakaly_current_2025, loew_pnc_2026}.
+%Latest research has identified shortcomings in the use of TLS and certificates with ISO 15118 allowing for man-in-the-middle attacks as well as plug and charge payment relaying even when transport layer security is used for securing charging communication \cite{szakaly_current_2025, loew_pnc_2026}.
 Many publications propose the use of additional security controls for securing the initialization steps of charging communication \cite{szakaly_short_2025, loew_pnc_2026, dudek-homeplugav-2015}.
 
 While security controls such as the use of transport layer security for authenticating and encrypting charging communication are already present in the standard today, both vehicles and charging stations need to support each security control in order utilize them in a communication session.
@@ -304,25 +319,17 @@ Thus while their research gives a good idea of the current cybersecurity state, 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Electric Vehicle Charge Market} % Jakob
-As of December 2025 there are more than 40000 charging points installed in Germany.
-Individually testing the cybersecurity state of each charging point is infeasible.
-Instead our goal is to select specific charging stations to test allowing to extrapolate the results to other charging stations from the same manufacturer or run by the same charge point operator.
-
+In order to extrapolate test results to all charging stations, the total number of charging spots as well as their manufacturers and operators is required.
+The goal of this section is to identify the market share of chaging station manufacturers as well as operators in germany.
 Charging stations can have one or more charging points, i.e. can serve one or more vehicles at the same time.
-Additionally charging stations are often part of charging parks.
+For comparability individual charging spots are compared rather than charging stations which can have differing amount of spots based on manufacturer and model.
+
+Charging stations are often part of charging parks.
 Each park is run by one charge point operator (CPO).
 Operators operate multiple parks, resulting in larger operators operating hundreds or even thousands charge points.
 Additionally most CPOs do not manufacture charging stations themselves, but instead buy off-the-shelf models.
 
-Support for cybersecurity controls of charging points requires two key points:
-The charging station itself has to support the cybersecurity control.
-This requirement is usually fulfilled by the manufacturer, resulting in all charging stations of the same model to support the same cybersecurity controls.
-In addition to the charging station, the operator can control which controls are used.
-For example in order to use TLS in charging communication, the operator has to obtain and install certificates in the charging station.
-
-The goal of this section is to identify the market share of chaging station manufacturers as well as operators in germany.
-Testing the cybersecurity controls supported by a given charging station from manufacturer $M$ operated by $O$, the results obtained can be extrapolated to all other charging stations operated by $O$ and manufactured by $M$.
-The following subsections define our methodology on obtaining a charging station market overview using openly available sources.
+The following subsections define our approach on obtaining a charging station market overview in Germany using openly available sources.
 
 \iffalse
 \begin{figure}[ht]
@@ -340,11 +347,12 @@ The following subsections define our methodology on obtaining a charging station
 \subsection{Data Collection} % Jakob
 The proposed extrapolation of charging station tests requires quantified knowledge about charging spots, manufacturers and mobility operators. 
 While official sources, such as the charging station list provided by the federal network agency \cite{bundesnetzagentur_ladekarte_nodate}, exist, these only include operator and connector information, but lack details about the used hardware.
+Therefore the official data available needs to be enriched with additional data sources in order to obtain a fully featured dataset.
 
-The german website \url{goingelectric.de} hosts a community of electric vehicle enthusiasts including a forum, a wiki and a curated map of charging stations.
+The german website goingelectric.de hosts a community of electric vehicle enthusiasts including a forum, a wiki and a curated map of charging stations.
 Additionally to charging spot locations, users can also add pictures, and metainformation to each charging spot, such as supported charging power, manufacturer and model.
 While their dataset includes information about some charging points in other countries, its main focus is on charging stations in germany.
-As part of this research we used the official goingelectric API as well as web scraping methods in order to download information about all charging locations, charging stations and charging spots including relevant metainformation.
+As part of this research we used the official goingelectric API as well as web scraping methods in order to download information such as charging station manufacturers and models.
 
 Since the information about charging station manufacturers and models is added manually by individuals, the data required some manual sanitization.
 For example some charging stations built and operated by Tesla are labeled as \textit{Tesla}, while others are labeled as \textit{Supercharger}.
@@ -381,7 +389,7 @@ Lastly players coming from fossil energies, such as Aral and Shell through NewMo
 \end{figure}
 \fi
 
-Regarding charging station manufacturers the collected data shows nearly 66\% or two of three CCS charging points belong to charging stations manufactured by the same manufacturer: \textit{Alpitronic}.
+Regarding charging station manufacturers the collected data shows nearly 66\% CCS charging points belong to charging stations manufactured by the same manufacturer: \textit{Alpitronic}.
 Both \textit{ABB} and \textit{Tesla} have around 10\% market share in regards to installed charge points in Germany.
 The remaining 13.6\% are split among multiple smaller manufacturers.
 Figure \ref{fig:manufacturers} shows an overview of the charging point market share of all CCS charging points in Germany.
@@ -613,13 +621,13 @@ Circle K     & 0.7 & ABB & 65.0 & HP CP500 & 62.9 & ? & \CheckmarkBold & \XSolid
 \section{Conclusion}
 Our research shows a significant lack in support for security controls of chargers in the field today.
 While current research continues to identify vulnerabilities and shortcomings in charging communication, suggesting new security controls in order to prevent attacks, in reality most chargers do not support basic authentication or encryption.
-We believe the current state of cybersecurity in charging communication to be similar to the web years ago.
+While some operators put in the effort to support TLS, this seems to be a required step when introducing support for plug and charge, rather than a proactive step in order to improve the cybersecurity of the charging infrastructure.
+The current state of cybersecurity in charging communication appears to be similar to the web years ago.
 Making TLS mandatory for all charging sessions could improve confidentiality and integrity of charging communication.
-Similar to the service provided by Let's Encrypt we believe an easy, automatic and free way to obtain certificates could significantly speed up the enrollment of authentication and encryption in charging communication.
-Additionally an approach like this could help bringing secure by default practices to charging communication, rather than requiring network operators to manually obtain and configure each charging station individually.
 
 Future research could evaluate current certificate distribution techniques and evaluate how an certificate enrollment process similar to the automatic certificate management environment (ACME) used for web servers could be integrated into the charging ecosystem.
-% TODO, future research, ...
+Similar to the service provided by Let's Encrypt, an easy, automatic and free way to obtain certificates could significantly speed up the enrollment of authentication and encryption in charging communication.
+Additionally an approach like this could help bringing secure by default practices to charging communication, rather than requiring network operators to manually obtain and configure each charging station individually.
 
 \section*{Acknowledgment}
 %\textit{redacted for anonymized version}
