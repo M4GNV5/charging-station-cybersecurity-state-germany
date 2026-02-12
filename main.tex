@@ -122,7 +122,7 @@
 %%
 %% The "title" command has an optional parameter,
 %% allowing the author to define a "short title" to be used in page headers.
-\title{Analysis of the State of Charging Station Cybersecurity in Germany}
+\title{Assessing Charging Station Cybersecurity at Scale: A Market-Analysis-Driven Methodology Applied to Germany}
 
 %%
 %% The "author" command and its associated commands are used to define
@@ -176,16 +176,12 @@
 %% The abstract is a short summary of the work to be presented in the
 %% article.
 \begin{abstract}
-Electric vehicles are becoming increasingly popular in Germany and across the globe.
-Together with growing electric vehicle numbers comes a growing demand for fast charging stations.
-Modern charging communication standards ensure smooth charging experiences including automatic payment handling.
-To ensure reliability and prevent fraud, cybersecurity of charging communication is crucial.
-This paper assesses charging station capabilities, security controls and their availability across charging points in Germany.
-With over 40000 fast charging spots available in Germany by December 2025, testing their cybersecurity individually becomes infeasible.
-Instead this paper uses an extrapolation based approach, testing a relatively small amount of charging stations, but extrapolating the results to other stations from the same manufacturer and operator.
-A market analysis of all charging stations present in germany in December 2025 is performed.
-The acquired data is then used in order to select specific charging stations to test, allowing to extrapolate the test results.
-Using this technique a qualified assessment of the availability and use of security controls in charging communication is given for more than half of all charging stations in Germany.
+Modern charging communication standards for electric vehicles include optional security controls such as TLS-based authentication and encryption.
+However, with tens of thousands of fast charging points deployed in any given country, individually testing each one for security control support is infeasible.
+This paper proposes a scalable, extrapolation based methodology for assessing charging station cybersecurity at a national level.
+A market analysis identifies operator and manufacturer pairs, enabling targeted selection of charging stations for field testing whose results can be extrapolated to all stations sharing the same combination.
+We demonstrate this methodology for Germany, covering over 40000 CCS charging points as of December 2025.
+Using a manageable number of field tests, we provide a qualified assessment of security control availability for more than half of all charging stations in the country.
 \end{abstract}
 
 %%
@@ -255,24 +251,12 @@ While many users charge their vehicles at home or at work, on long distance trip
 Fast charging stations require a high level communication to keep the high-power charging process within safe limits preventing the battery from taking damage and degradation.
 While this high level communication allows the use of convenience features, such as automatic digital payment handled by the vehicle and the charging station, it also results in a higher attack surface for charging communication.
 Recent papers have demonstrated the feasibility of man-in-the-middle attacks \cite{dudek_v2g_2019, eder_charging_2025, szakaly_dception_2026} as well as payment fraud \cite{conti_evexchange_2022, loew_pnc_2026} against charging communication.
-While current charging communication standards already include security controls which provide sessions authentication and could prevent such attacks, their use is currently optional.
+While current charging communication standards already include security controls which provide session authentication and could prevent such attacks, their use is currently optional.
 There is currently no overview about what percentage of charging stations in the field today actually support these optional security controls.
 
-Support for cybersecurity controls of charging points requires two key points:
-The charging station itself has to support the cybersecurity control.
-This requirement is usually fulfilled by the manufacturer, resulting in all charging stations of the same model to support the same cybersecurity controls.
-In addition to the charging station, the operator can control which features are used.
-For example in order to use TLS in charging communication, the operator has to obtain and install certificates in the charging station.
-
-As of December 2025 there are more than 40000 charging points installed in Germany.
-Individually testing the cybersecurity state of each charging point is infeasible.
-Instead our goal is to select specific charging stations to test allowing to extrapolate the results to other charging stations from the same manufacturer or run by the same charge point operator.
-Ultimately two charging stations manufactured by the same company are only expected to support the same security controls when also operated, and thus configured, by the same operator.
-Two stations from different manufacturers but run by the same operator are likely to support a given security control, but only if both manufacturers support this specific feature.
-
-By performing a market analysis, specific charging stations can be selected in order to maximize the total coverage of operator and manufacturer pairs.
-This allows to get a better understanding of the current state of charging communication cybersecurity across Germany, rather than just a small amount of tested charging stations.
-While this paper focuses on Germany, the same methodology and tooling can be applied to other countries or regions in order to evaluate the state of cybersecurity there.
+With tens of thousands of charging points deployed in any given country, individually testing each one is infeasible.
+This paper proposes an extrapolation based methodology for assessing the cybersecurity state of charging infrastructure at scale: by performing a market analysis, specific charging stations are selected to maximize the coverage of operator and manufacturer pairs, allowing to extrapolate results to all charging stations with the same combination.
+We demonstrate this methodology for Germany, where it enables a qualified assessment of security control availability for more than half of all charging stations using a manageable number of field tests.
 
 \section{Charging Communication Security} % Jakob
 In order to charge an electric vehicle, AC power from the grid has to be converted to an adequate DC voltage for charging the vehicle battery.
@@ -318,18 +302,19 @@ Thus while their research gives a good idea of the current cybersecurity state, 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Electric Vehicle Charge Market} % Jakob
-In order to extrapolate test results to all charging stations, the total number of charging spots as well as their manufacturers and operators is required.
-The goal of this section is to identify the market share of chaging station manufacturers as well as operators in germany.
-Charging stations can have one or more charging points, i.e. can serve one or more vehicles at the same time.
-For comparability individual charging spots are compared rather than charging stations which can have differing amount of spots based on manufacturer and model.
+\section{Market Analysis Methodology} % Jakob
+The first step of the proposed methodology is a market analysis of the target region.
+The goal is to identify all charging stations, their manufacturers and their operators, in order to select a minimal set of stations for field testing that maximizes extrapolation coverage.
+The key observation enabling this approach is that charging stations of the same model typically support the same set of features, while the operator controls which features are actually enabled through configuration and certificate provisioning.
+Therefore the combination of manufacturer and operator determines the expected security capabilities of a charging station.
 
-Charging stations are often part of charging parks.
-Each park is run by one charge point operator (CPO).
-Operators operate multiple parks, resulting in larger operators operating hundreds or even thousands charge points.
+Charging stations can have one or more charging points, i.e. can serve one or more vehicles at the same time.
+For comparability individual charging points are compared rather than charging stations which can have differing amounts of points based on manufacturer and model.
+Charging stations are often part of charging parks, each run by one charge point operator (CPO).
+Operators run multiple parks, resulting in larger operators operating hundreds or even thousands of charge points.
 Additionally most CPOs do not manufacture charging stations themselves, but instead buy off-the-shelf models.
 
-The following subsections define our approach on obtaining a charging station market overview in Germany using openly available sources.
+We demonstrate this methodology for Germany using openly available data sources, as described in the following subsections.
 
 \iffalse
 \begin{figure}[ht]
@@ -625,7 +610,9 @@ While some operators put in the effort to support TLS, this seems to be a requir
 The current state of cybersecurity in charging communication appears to be similar to the web years ago.
 Making TLS mandatory for all charging sessions could improve confidentiality and integrity of charging communication.
 
-Future research could evaluate current certificate distribution techniques and evaluate how an certificate enrollment process similar to the automatic certificate management environment (ACME) used for web servers could be integrated into the charging ecosystem.
+The proposed market-analysis-driven methodology is not limited to Germany and can be applied to any country or region where charging station data is available, enabling comparable assessments of charging infrastructure cybersecurity elsewhere.
+
+Future research could evaluate current certificate distribution techniques and evaluate how a certificate enrollment process similar to the automatic certificate management environment (ACME) used for web servers could be integrated into the charging ecosystem.
 Similar to the service provided by Let's Encrypt, an easy, automatic and free way to obtain certificates could significantly speed up the enrollment of authentication and encryption in charging communication.
 Additionally an approach like this could help bringing secure by default practices to charging communication, rather than requiring network operators to manually obtain and configure each charging station individually.
 
