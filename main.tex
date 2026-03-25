@@ -337,16 +337,16 @@ While official sources, such as the charging station list provided by the federa
 Therefore, the official data needs to be enriched with additional data sources in order to obtain a fully featured dataset.
 
 The German website goingelectric.de hosts a community of electric vehicle enthusiasts including a forum, a wiki, and a curated map of charging stations.
-In addition to charging spot locations, users can also add pictures and metadata to each charging spot, such as supported charging power, manufacturer, and model.
+In addition to charging locations, users can also add pictures and metadata to each charging point, such as supported charging power, manufacturer, and model.
 While their dataset includes information about some charging points in other countries, its main focus is on charging stations in Germany.
 As part of this research we used the official goingelectric API as well as web scraping methods in order to download information such as charging station manufacturers and models.
 
 Since the information about charging station manufacturers and models is added manually by individuals, the data required some manual sanitization.
 For example, some charging stations built and operated by Tesla are labeled as \textit{Tesla}, while others are labeled as \textit{Supercharger}.
-Out of 114078 CCS charging spots present on goingelectric.de in December 2025, 44313 (or 39\%) spots are located in Germany.
-Out of these 44313 charging spots, another 3364 (or 7.6\%) do not have a charging station manufacturer labeled, leaving 40949 charging spots for analysis.
+Out of 114078 CCS charging point present on goingelectric.de in December 2025, 44313 (or 39\%) points are located in Germany.
+Out of these 44313 charging points, another 3364 (or 7.6\%) do not have a charging station manufacturer labeled, leaving 40949 charging points for analysis.
 
-For each of these charging spots the charging station manufacturer, the model, the CPO operating the charging station, as well as the corresponding mobility operator was extracted.
+For each of these charging points the charging station manufacturer, the model, the CPO operating the charging station, as well as the corresponding mobility operator was extracted.
 In most cases the charge point operator is identical to the mobility operator handling billing of charging sessions.
 However, there exist some mobility operators that do not operate all charging stations themselves, but allow third parties to register charging stations within their network. %
 % TODO, should be include the below? Or just ignore it?
@@ -391,7 +391,7 @@ Figure \ref{fig:manufacturers} shows an overview of the charging point market sh
 \end{figure}
 
 Many charge point operators almost exclusively use \textit{Alpitronic} charging stations.
-As shown in Table \ref{fig:network_manufacturers}, four of the five leading CPOs use Alpitronic charging stations for more than 90\% of their charging spots, with the fifth being Tesla, which builds their charging stations themselves.
+As shown in Table \ref{fig:network_manufacturers}, four of the five leading CPOs use Alpitronic charging stations for more than 90\% of their charging point, with the fifth being Tesla, which builds their charging stations themselves.
 This concentration simplifies the planned security analysis of charging station security in Germany.
 
 % TODO: remove MOs - only CPOs are relevant
@@ -400,7 +400,7 @@ This concentration simplifies the planned security analysis of charging station 
     \label{fig:network_manufacturers}
     \Description{Table showing the market share of various charging networks and their used charging station manufacturers in germany}
     \begin{tabular}{l c c l c c}
-        CPOs & Spots & Spots (\%) & Manufacturer & Spots (\%) \\
+        CPOs & Points & Points (\%) & Manufacturer & Points (\%) \\
         \hline
         enbw & 7593 & 18.5 & alpitronic  & 96.1 \\
         & & & abb & 3.0 \\
