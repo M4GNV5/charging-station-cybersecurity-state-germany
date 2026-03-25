@@ -272,12 +272,12 @@ Figure \ref{fig:iso15118-osi} shows the communication technology used in ISO 151
 The initialization steps, namely signal level attenuation characterization (SLAC) and the service discovery protocol (SDP), are crafted specifically for charging communication.
 SLAC is used to form a joint powerline network between the vehicle and the charging station.
 Afterwards, SDP is used to exchange network addresses and decide on the optional use of TLS for encrypting the main charging communication.
-Since SLAC messages are transmitted in plain text and SDP messages do not include means of message authentication, the initialization steps of ISO15118 open up the possibilities of misuse scenarios \cite{dudek_v2g_2019, dudek-homeplugav-2015, low_fast_2024, loew_pnc_2026}.
+Since SLAC messages are transmitted in plain text and SDP messages do not include means of message authentication, the initialization steps of ISO15118 open up the possibilities of misuse scenarios \cite{dudek_v2g_2019, dudek-homeplugav-2015, low_fast_2024, loew_pnc_2026, szakaly_dception_2026}.
 When both the vehicle and the charging station signal support for TLS, the main charging communication can be authenticated and encrypted using state-of-the-art algorithms.
 When TLS is used, the ISO 15118 standard allows the use of a special certificate-based automatic payment scheme.
-In theory, the use of TLS prevents potential attackers from impersonating one communication party or eavesdropping on the communication.
+The use of TLS prevents potential attackers from impersonating one communication party or eavesdropping on the communication, significantly improving the security posure of a charging communication session.
+% TODO should we mention TLS problems here?
 
-% TODO: make sure the schematic is readable
 \begin{figure}[ht]
     \centering
     \includesvg[width=0.99\linewidth]{pictures/iso15118-osi-detailed-narrow.drawio.svg}
