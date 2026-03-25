@@ -332,7 +332,7 @@ We demonstrate this methodology for Germany using openly available data sources,
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{Data Collection} % Jakob
-The proposed extrapolation of charging station tests requires quantified knowledge about charging spots, manufacturers, and mobility operators.
+The proposed extrapolation of charging station tests requires quantified knowledge about charging points, manufacturers, and charge point operators.
 While official sources, such as the charging station list provided by the federal network agency \cite{bundesnetzagentur_ladekarte_nodate}, exist, these only include operator and connector information, but lack details about the used hardware.
 Therefore, the official data needs to be enriched with additional data sources in order to obtain a fully featured dataset.
 
@@ -363,7 +363,7 @@ We later validate this assumption with some of the CPOs using these networks.
 The collected data shows a large number of small and medium-sized mobility and charge point operators.
 Many traditional companies active in the energy sector, such as EnBW, EWE, allego, innogy, Vattenfall, E.ON, and TEAG, have invested in the electric vehicle charging market.
 Automotive players are also among the top charge point operators including Tesla, Volkswagen as Elli and various other carmakers through IONITY.
-Retail chains such as Lidl, Aldi, Kaufland, and Edeka have built charging stations at their existing locations in order to attract customers.
+Retail chains such as Lidl, Aldi, Kaufland, and Edeka have built charging stations at their existing locations.
 Lastly, players coming from the fossil energy sector, such as Aral and Shell through NewMotion, are also among the top mobility operators in Germany.
 
 \iffalse
@@ -378,7 +378,7 @@ Lastly, players coming from the fossil energy sector, such as Aral and Shell thr
 
 Regarding charging station manufacturers, the collected data shows that nearly 66\% of CCS charging points belong to charging stations manufactured by a single manufacturer: \textit{Alpitronic}.
 Both \textit{ABB} and \textit{Tesla} have around 10\% market share with regard to installed charge points in Germany.
-The remaining 13.6\% are split among multiple smaller manufacturers.
+The remaining 14.5\% are split among multiple smaller manufacturers.
 Figure \ref{fig:manufacturers} shows an overview of the charging point market share of all CCS charging points in Germany.
 
 % TODO: enlarge label text size in figure below
@@ -391,52 +391,55 @@ Figure \ref{fig:manufacturers} shows an overview of the charging point market sh
 \end{figure}
 
 Many charge point operators almost exclusively use \textit{Alpitronic} charging stations.
-As shown in Figure \ref{fig:network_manufacturers}, four of the five leading CPOs use Alpitronic charging stations for more than 90\% of their charging spots, with the fifth being Tesla, which builds their charging stations themselves.
+As shown in Table \ref{fig:network_manufacturers}, four of the five leading CPOs use Alpitronic charging stations for more than 90\% of their charging spots, with the fifth being Tesla, which builds their charging stations themselves.
 This concentration simplifies the planned security analysis of charging station security in Germany.
 
 % TODO: remove MOs - only CPOs are relevant
-\begin{figure}[ht]
+\begin{table}[ht]
+    \caption{Charging Station Manufacturers per Network}
+    \label{fig:network_manufacturers}
+    \Description{Table showing the market share of various charging networks and their used charging station manufacturers in germany}
     \begin{tabular}{l c c l c c}
-CPOs & Spots & Spots (\%) & Manufacturer & Spots (\%) \\
-\hline
-enbw & 7593 & 18.5 & alpitronic  & 96.1 \\
-& & & abb & 3.0 \\
-%& & & others & 0.9 \\
-tesla & 3770 & 9.2 & tesla  & 100.0 \\
-aral & 2887 & 7.1 & alpitronic  & 92.8 \\
-& & & volkswagen & 6.9 \\
-%& & & others & 0.3 \\
-ewe & 1999 & 4.9 & alpitronic  & 99.3 \\
-%& & & others & 0.7 \\
-allego & 1860 & 4.5 & alpitronic  & 95.3 \\
-& & & efacec & 4.2 \\
-%& & & others & 0.5 \\
-pfalzwerke & 1662 & 4.1 & alpitronic  & 82.9 \\
-& & & enercharge & 8.1 \\
-& & & abb & 6.5 \\
-& & & siemens & 2.2 \\
-%& & & others & 0.4 \\
-newmotion & 1573 & 3.8 & alpitronic  & 59.8 \\
-& & & abb & 35.0 \\
-& & & volkswagen & 5.0 \\
-%& & & others & 0.3 \\
-be.energised & 1454 & 3.6 & alpitronic  & 67.6 \\
-& & & ads-tec & 13.3 \\
-& & & compleo & 6.5 \\
-& & & abb & 6.1 \\
-& & & ekoenergetyka & 1.1 \\
-%& & & others & 5.4 \\
-ionity & 1363 & 3.3 & tritium  & 48.3 \\
-& & & abb & 32.9 \\
-& & & alpitronic & 18.8 \\
-ladenetz & 1355 & 3.3 & alpitronic  & 58.2 \\
-& & & compleo & 15.9 \\
-& & & abb & 8.7 \\
-& & & enercharge & 7.7 \\
-& & & ads-tec & 4.0 \\
-& & & siemens & 2.0 \\
-& & & delta & 1.0 \\
-%& & & others & 2.5 \\
+        CPOs & Spots & Spots (\%) & Manufacturer & Spots (\%) \\
+        \hline
+        enbw & 7593 & 18.5 & alpitronic  & 96.1 \\
+        & & & abb & 3.0 \\
+        %& & & others & 0.9 \\
+        tesla & 3770 & 9.2 & tesla  & 100.0 \\
+        aral & 2887 & 7.1 & alpitronic  & 92.8 \\
+        & & & volkswagen & 6.9 \\
+        %& & & others & 0.3 \\
+        ewe & 1999 & 4.9 & alpitronic  & 99.3 \\
+        %& & & others & 0.7 \\
+        allego & 1860 & 4.5 & alpitronic  & 95.3 \\
+        & & & efacec & 4.2 \\
+        %& & & others & 0.5 \\
+        pfalzwerke & 1662 & 4.1 & alpitronic  & 82.9 \\
+        & & & enercharge & 8.1 \\
+        & & & abb & 6.5 \\
+        & & & siemens & 2.2 \\
+        %& & & others & 0.4 \\
+        newmotion & 1573 & 3.8 & alpitronic  & 59.8 \\
+        & & & abb & 35.0 \\
+        & & & volkswagen & 5.0 \\
+        %& & & others & 0.3 \\
+        be.energised & 1454 & 3.6 & alpitronic  & 67.6 \\
+        & & & ads-tec & 13.3 \\
+        & & & compleo & 6.5 \\
+        & & & abb & 6.1 \\
+        & & & ekoenergetyka & 1.1 \\
+        %& & & others & 5.4 \\
+        ionity & 1363 & 3.3 & tritium  & 48.3 \\
+        & & & abb & 32.9 \\
+        & & & alpitronic & 18.8 \\
+        ladenetz & 1355 & 3.3 & alpitronic  & 58.2 \\
+        & & & compleo & 15.9 \\
+        & & & abb & 8.7 \\
+        & & & enercharge & 7.7 \\
+        & & & ads-tec & 4.0 \\
+        & & & siemens & 2.0 \\
+        & & & delta & 1.0 \\
+        %& & & others & 2.5 \\
 \iffalse %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 lidl & 987 & 2.4 & abb  & 79.2 \\
 & & & circontrol & 12.1 \\
@@ -480,10 +483,7 @@ edeka & 440 & 1.1 & compleo  & 84.1 \\
 & & & ekoenergetyka & 1.4 \\
 \fi
     \end{tabular}
-    \caption{Charging Station Manufacturers per Network}
-    \label{fig:network_manufacturers}
-    \Description{Table showing the market share of various charging networks and their used charging station manufacturers in germany}
-\end{figure}
+\end{table}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -493,7 +493,7 @@ edeka & 440 & 1.1 & compleo  & 84.1 \\
 To analyze the supported communication protocols and security mechanisms of CCS charging stations under real-world conditions, a dedicated charging station testing device was developed. The device is designed to emulate the EV-side communication behavior required for standardized high-level charging communication, while deliberately excluding any energy transfer functionality. This enables systematic, reproducible, and safe measurements of protocol support, TLS availability, and certificate deployment across different EVSEs without interacting with high-voltage components. The following subsections describe the hardware and software architecture of the testing device in detail.
 
 \subsection{Hardware Setup}
-The hardware setup of the developed testing device is designed to be portable and is emulating the EV side required for charging communication analysis. The system can be operated in a fully mobile manner, requiring only the test device itself and an external power bank, which enables flexible deployment independent of fixed laboratory infrastructure.
+We designed our testing device to be portable. It emulates the EV side required for charging communication analysis. The system can be operated in a fully mobile manner, requiring only the test device itself and an external power bank, which enables flexible deployment independent of fixed laboratory infrastructure.
 
 A Raspberry Pi Zero 2 W serves as the central processing unit of the test device. It executes the complete communication logic and is responsible for recording and logging all exchanged data. To enable HomePlug Green PHY (HPGP) power line communication, a Codico RED-BEET-EVAL-BOARD-E 2.0 power line modem is integrated into the system. The modem is electrically connected to the Raspberry Pi via an existing SPI interface and a power connection, providing a compact and efficient communication link between both components.
 
