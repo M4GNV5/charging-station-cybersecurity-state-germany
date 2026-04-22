@@ -257,8 +257,14 @@ While current charging communication standards already include security controls
 There is currently no overview of what percentage of charging stations in the field today actually support these optional security controls.
 
 With tens of thousands of charging points deployed in any given country, individually testing each one is infeasible.
-This paper proposes an extrapolation based methodology for assessing the cybersecurity state of charging infrastructure at scale: by performing a market analysis, specific charging stations are selected to maximize the coverage of operator and manufacturer pairs, allowing the extrapolation of results to all charging stations with the same combination.
-We demonstrate this methodology for Germany, where it enables a qualified assessment of security control availability for more than half of all charging stations using a manageable number of field tests.
+This paper proposes an extrapolation based methodology for assessing the cybersecurity state of charging infrastructure at scale: by performing a market analysis, specific charging stations are selected allowing to extrapolate from a small amount of tested stations to an overview of the current cybersecurity posure of charging communication.
+The methodology is based on two assumptions which are later validated:
+Firstly most charging point operators do not manufacture their own charging hardware.
+While there are thousands of fast charging stations in the field today, operated by hundreds of operators, the vast majority of them was built by a small amount of manufacturers.
+The second assumption is, that two charging stations built by the same manufacturer and operated by the same company, use the same configurations and thus support the same set of security controls.
+These assumptions mean, testing one charging station allows to extrapolate test results to all stations built by the same manufacturer and operated by the same company.
+
+We validate these assumptions and demonstrate the methodology for Germany, where it enables a qualified assessment of security control availability for more than half of all charging stations using a manageable number of field tests.
 
 \section{Charging Communication Security} % Jakob
 In order to charge an electric vehicle, AC power from the grid has to be converted to an adequate DC voltage for charging the vehicle battery.
