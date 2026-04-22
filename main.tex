@@ -1,108 +1,10 @@
-%%
-%% This is file `sample-sigconf.tex',
-%% generated with the docstrip utility.
-%%
-%% The original source files were:
-%%
-%% samples.dtx  (with options: `all,proceedings,bibtex,sigconf')
-%% 
-%% IMPORTANT NOTICE:
-%% 
-%% For the copyright see the source file.
-%% 
-%% Any modified versions of this file must be renamed
-%% with new filenames distinct from sample-sigconf.tex.
-%% 
-%% For distribution of the original source see the terms
-%% for copying and modification in the file samples.dtx.
-%% 
-%% This generated file may be distributed as long as the
-%% original source files, as listed above, are part of the
-%% same distribution. (The sources need not necessarily be
-%% in the same archive or directory.)
-%%
-%%
-%% Commands for TeXCount
-%TC:macro \cite [option:text,text]
-%TC:macro \citep [option:text,text]
-%TC:macro \citet [option:text,text]
-%TC:envir table 0 1
-%TC:envir table* 0 1
-%TC:envir tabular [ignore] word
-%TC:envir displaymath 0 word
-%TC:envir math 0 word
-%TC:envir comment 0 0
-%%
-%% The first command in your LaTeX source must be the \documentclass
-%% command.
-%%
-%% For submission and review of your manuscript please change the
-%% command to \documentclass[manuscript, screen, review]{acmart}.
-%%
-%% When submitting camera ready or to TAPS, please change the command
-%% to \documentclass[sigconf]{acmart} or whichever template is required
-%% for your publication.
-%%
-%%
-\documentclass[sigconf]{acmart}
-%%
-%% \BibTeX command to typeset BibTeX logo in the docs
-\AtBeginDocument{%
-  \providecommand\BibTeX{{%
-    Bib\TeX}}}
+\documentclass[runningheads]{llncs}
 
-%% Rights management information.  This information is sent to you
-%% when you complete the rights form.  These commands have SAMPLE
-%% values in them; it is your responsibility as an author to replace
-%% the commands and values with those provided to you when you
-%% complete the rights form.
-\setcopyright{acmlicensed}
-\copyrightyear{2018}
-\acmYear{2018}
-\acmDOI{XXXXXXX.XXXXXXX}
-%% These commands are for a PROCEEDINGS abstract or paper.
-\acmConference[EuroSec '26]{19th European Workshop on Systems Security}{April 27,
-  2026}{Edinburgh, UK}
-%%
-%%  Uncomment \acmBooktitle if the title of the proceedings is different
-%%  from ``Proceedings of ...''!
-%%
-%%\acmBooktitle{Woodstock '18: ACM Symposium on Neural Gaze Detection,
-%%  June 03--05, 2018, Woodstock, NY}
-\acmISBN{978-1-4503-XXXX-X/2018/06}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
 
-
-%%
-%% Submission ID.
-%% Use this when submitting an article to a sponsored event. You'll
-%% receive a unique submission ID from the organizers
-%% of the event, and this ID should be used as the parameter to this command.
-%%\acmSubmissionID{123-A56-BU3}
-
-%%
-%% For managing citations, it is recommended to use bibliography
-%% files in BibTeX format.
-%%
-%% You can then either use BibTeX with the ACM-Reference-Format style,
-%% or BibLaTeX with the acmnumeric or acmauthoryear sytles, that include
-%% support for advanced citation of software artefact from the
-%% biblatex-software package, also separatelsigconfy available on CTAN.
-%%
-%% Look at the sample-*-biblatex.tex files for templates showcasing
-%% the biblatex styles.
-%%
-
-%%
-%% The majority of ACM publications use numbered citations and
-%% references.  The command \citestyle{authoryear} switches to the
-%% "author year" style.
-%%
-%% If you are preparing content for an event
-%% sponsored by ACM SIGGRAPH, you must use the "author year" style of
-%% citations and references.
-%% Uncommenting
-%% the next command will enable that style.
-%%\citestyle{acmauthoryear}
+% normalize citation keys (handles spaces after commas in \cite{a, b})
+\usepackage{cite}
 
 % for vertical table
 \usepackage{adjustbox}
@@ -116,67 +18,34 @@
 
 \usepackage{csquotes}
 
+% Springer eBook style: blue roman URLs
+\usepackage{color}
+\usepackage{hyperref}
+\renewcommand\UrlFont{\color{blue}\rmfamily}
+\urlstyle{rm}
 
-%%
-%% end of the preamble, start of the body of the document source.
+% render \orcidID as the ORCID logo instead of a bracketed superscript
+% TODO should we do this? Or just remove the two lines below?
+\usepackage{orcidlink}
+\renewcommand{\orcidID}[1]{\,\orcidlink{#1}}
+
 \begin{document}
 
-%%
-%% The "title" command has an optional parameter,
-%% allowing the author to define a "short title" to be used in page headers.
 \title{Assessing Charging Station Cybersecurity: A Market-Analysis-Driven Methodology Applied to Germany}
 
-%%
-%% The "author" command and its associated commands are used to define
-%% the authors and their affiliations.
-%% Of note is the shared affiliation of the first two authors, and the
-%% "authornote" and "authornotemark" commands
-%% used to denote shared contribution to the research.
-\author{Jakob L\"{o}w}
-\orcid{0009-0006-7088-8684}
-\affiliation{\institution{Technische Hochschule Ingolstadt}
-\department{Security in Mobility}
-\city{Ingolstadt}
-\country{Germany}}
-\email{jakob.loew@thi.de}
+\author{Jakob L\"{o}w\orcidID{0009-0006-7088-8684} \and
+Lukas Eder \and
+Alexander M\"{u}ller \and
+Hans-Joachim Hof\orcidID{0000-0002-6930-9271}}
 
-\author{Lukas Eder}
-%\orcid{0009-0009-5996-5601}
-\affiliation{\institution{Technische Hochschule Ingolstadt}
-\department{Security in Mobility}
-\city{Ingolstadt}
-\country{Germany}}
-\email{lukas.eder@thi.de}
+\authorrunning{J. L\"{o}w et al.}
 
-\author{Alexander Müller}
-%\orcid{0000-0002-2871-3905}
-\affiliation{\institution{Technische Hochschule Ingolstadt}
-%\department{Security in Mobility}
-\city{Ingolstadt}
-\country{Germany}}
-%\email{@thi.de}
+\institute{Technische Hochschule Ingolstadt, Security in Mobility,\\
+Ingolstadt, Germany\\
+\email{\{jakob.loew,lukas.eder,hof\}@thi.de}}
 
-\author{Hans-Joachim Hof}
-\orcid{0000-0002-6930-9271}
-\affiliation{\institution{Technische Hochschule Ingolstadt}
-\department{Security in Mobility}
-\city{Ingolstadt}
-\country{Germany}}
-\email{hof@thi.de}
+\maketitle
 
-
-%%
-%% By default, the full list of authors will be used in the page
-%% headers. Often, this list is too long, and will overlap
-%% other information printed in the page headers. This command allows
-%% the author to define a more concise list
-%% of authors' names for this purpose.
-%\renewcommand{\shortauthors}{Anon et al.}
-\renewcommand{\shortauthors}{Loew et al.}
-
-%%
-%% The abstract is a short summary of the work to be presented in the
-%% article.
 \begin{abstract}
 Modern charging communication standards for electric vehicles include optional security controls such as TLS-based authentication and encryption.
 However, with tens of thousands of fast charging points deployed in any given country, individually testing each one for security control support is infeasible.
@@ -184,68 +53,9 @@ This paper proposes a scalable, extrapolation based methodology for assessing ch
 A market analysis identifies operator and manufacturer pairs, enabling targeted selection of charging stations for field testing whose results can be extrapolated to all stations sharing the same combination.
 We demonstrate this methodology for Germany, covering over 40000 CCS charging points as of December 2025.
 Using a manageable number of field tests, we provide a qualified assessment of security control availability for more than half of all charging stations in the country.
+
+\keywords{Security \and Charging \and ISO\,15118 \and Electric Vehicles \and Plug and Charge \and CCS \and Fast Charging \and Rapid Charging \and TLS.}
 \end{abstract}
-
-%%
-%% The code below is generated by the tool at http://dl.acm.org/ccs.cfm.
-%% Please copy and paste the code instead of the example below.
-%%
-\begin{CCSXML}
-<ccs2012>
-   <concept>
-       <concept_id>10002978.10003014.10003015</concept_id>
-       <concept_desc>Security and privacy~Security protocols</concept_desc>
-       <concept_significance>500</concept_significance>
-       </concept>
-   <concept>
-       <concept_id>10002978.10003022.10003028</concept_id>
-       <concept_desc>Security and privacy~Domain-specific security and privacy architectures</concept_desc>
-       <concept_significance>500</concept_significance>
-       </concept>
-   <concept>
-       <concept_id>10002978.10002979.10002981.10011602</concept_id>
-       <concept_desc>Security and privacy~Digital signatures</concept_desc>
-       <concept_significance>300</concept_significance>
-       </concept>
-   <concept>
-       <concept_id>10010583.10010662.10010663.10010664</concept_id>
-       <concept_desc>Hardware~Batteries</concept_desc>
-       <concept_significance>100</concept_significance>
-       </concept>
- </ccs2012>
-\end{CCSXML}
-
-\ccsdesc[500]{Security and privacy~Security protocols}
-\ccsdesc[500]{Security and privacy~Domain-specific security and privacy architectures}
-\ccsdesc[300]{Security and privacy~Digital signatures}
-\ccsdesc[100]{Hardware~Batteries}
-
-%%
-%% Keywords. The author(s) should pick words that accurately describe
-%% the work being presented. Separate the keywords with commas.
-\keywords{Security, Charging, ISO\,15118, Electric Vehicles, Plug and Charge, CCS, Fast Charging, Rapid Charging, TLS}
-%% A "teaser" image appears between the author and affiliation
-%% information and the body of the document, and typically spans the
-%% page.
-
-\iffalse
-\begin{teaserfigure}
-  \includegraphics[width=\textwidth]{sampleteaser}
-  \caption{Seattle Mariners at Spring Training, 2010.}
-  \Description{Enjoying the baseball game from the third-base
-  seats. Ichiro Suzuki preparing to bat.}
-  \label{fig:teaser}
-\end{teaserfigure}
-\fi
-
-\received{10 February 2026}
-%\received[revised]{12 March 2009}
-%\received[accepted]{5 June 2009}
-
-%%
-%% This command processes the author and affiliation and title
-%% information and builds the first part of the formatted document.
-\maketitle
 
 \section{Introduction}
 Electric vehicles are becoming increasingly popular in Germany and the rest of the world \cite{noauthor_openevcharts_2025}.
@@ -289,7 +99,6 @@ The use of TLS prevents potential attackers from impersonating one communication
     \includesvg[width=0.99\linewidth]{pictures/iso15118-osi-detailed-narrow.drawio.svg}
     \caption{Charging Communication OSI Layer Overview}
     \label{fig:iso15118-osi}
-    \Description{OSI Layer model for charging communication}
 \end{figure}
 
 %\subsection{TLS Communication}
@@ -330,7 +139,6 @@ We demonstrate this methodology for Germany using openly available data sources,
     \includesvg[width=0.99\linewidth]{pictures/charging-participants-scheme.drawio.svg}
     \caption{Scheme of participants in EV charging infrastructure and operation}
     \label{fig:iso15118-certs}
-    \Description{Scheme of participants in EV charging infrastructure and operation}
 \end{figure}
 % describe schematic (Lukas)
 \fi
@@ -378,7 +186,6 @@ Lastly, players coming from the fossil energy sector, such as Aral and Shell thr
     \includegraphics[width=0.99\linewidth]{pictures/networks_0.01_to_1_spots}
     \caption{Charging Point Operators Market Share}
     \label{fig:networks}
-    \Description{Pie chart showing the percentage of various charging point operators in germany}
 \end{figure}
 \fi
 
@@ -393,7 +200,6 @@ Figure \ref{fig:manufacturers} shows an overview of the charging point market sh
     \includegraphics[width=0.99\linewidth]{pictures/manufacturers_0.01_to_1_spots}
     \caption{Charging Station Manufacturers Market Share}
     \label{fig:manufacturers}
-    \Description{Pie chart showing the market share of various manufacturers of charging stations for electric vehicles in germany}
 \end{figure}
 
 Many charge point operators almost exclusively use \textit{Alpitronic} charging stations.
@@ -404,7 +210,6 @@ This concentration simplifies the planned security analysis of charging station 
 \begin{table}[ht]
     \caption{Charging Station Manufacturers per Network}
     \label{fig:network_manufacturers}
-    \Description{Table showing the market share of various charging networks and their used charging station manufacturers in germany}
     \begin{tabular}{l c c l c c}
         CPOs & Points & Points (\%) & Manufacturer & Points (\%) \\
         \hline
@@ -546,7 +351,6 @@ For TLS to be accepted by the vehicle, the EVSE certificate chain must terminate
     \includesvg[width=0.99\linewidth]{pictures/ev-charging-overview.drawio.svg}
     \caption{Simplified overview of EV charging participants}
     \label{fig:ev-chraging-overview}
-    \Description{Simplified overview of EV charging participants}
 \end{figure}
 
 At the time of writing, at least four operators of V2G public key infrastructures are known to provide trusted root CAs for ISO 15118 \cite{charin_charin_nodate, hubject_download_nodate, nexusgroup_identities_nodate, irdeto_irdeto_nodate}. However, within our dataset, only certificates issued under the Hubject V2G Root CA were observed. All other stations either operated without TLS or failed to present a certificate.
@@ -566,7 +370,7 @@ However, we also tested one charging station manufactured in 2021 that lacked su
 
 
 \renewcommand{\arraystretch}{1.7}
-\begin{figure*}
+\begin{figure}
 \centering
 \begin{adjustbox}{rotate=90}
 \begin{tabular}{ l c | l c | l c c c c c c c l }
@@ -605,8 +409,7 @@ Circle K     & 0.7 & ABB & 65.0 & HP CP500 & 62.9 & ? & \CheckmarkBold & \XSolid
 \end{adjustbox}
 \caption{Test Results for various CPOs}
 \label{fig:results}
-\Description{Test results showing the test results for different CPOs and charging stations}
-\end{figure*}
+\end{figure}
 
 % \section{Discussion} % Do we need this section? could be integrated into conclusion
 % TODO; describe how many % of operators / manufacturers where tested; what/how could improve
@@ -624,16 +427,13 @@ Future research could evaluate current certificate distribution techniques and i
 Similar to the service provided by Let's Encrypt, an easy, automatic, and free way to obtain certificates could significantly accelerate the adoption of authentication and encryption in charging communication.
 Additionally, such an approach could help bring secure-by-default practices to charging communication, rather than requiring network operators to manually obtain and configure certificates for each charging station individually.
 
-\section*{Acknowledgment}
+\begin{credits}
+\subsubsection{\ackname}
 %\textit{redacted for anonymized version}
 This work was created in the research project \enquote{Elektromobiles Sicheres Laden} (ESiLa) funded by the Bavarian Ministry of Economic Affairs, Regional Development and Energy under grant DIK0512/01.
+\end{credits}
 
-%\printbibliography
-%\bibliographystyle{plain}
-\bibliographystyle{ACM-Reference-Format}
+\bibliographystyle{splncs04}
 \bibliography{references}
 
 \end{document}
-\endinput
-%%
-%% End of file `sample-sigconf.tex'.
