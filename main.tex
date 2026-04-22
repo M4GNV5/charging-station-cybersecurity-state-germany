@@ -104,6 +104,20 @@ The use of TLS prevents potential attackers from impersonating one communication
 %\subsection{TLS Communication}
 % TODO certificates, CAs, ...
 
+For a clear terminology throughout the paper, figure \ref{fig:ev-charging-participants} shows the participants in the charging process which are necessary for this paper. Charging stations can have one or more charging points, i.e., can serve one or more vehicles at the same time.
+For comparability individual charging points are compared rather than charging stations which can have varying numbers of points based on manufacturer, model, and hardware version.
+Charging stations are often part of charging parks, each run by one charge point operator (CPO).
+Operators run multiple parks, resulting in larger operators operating hundreds or even thousands of charge points. Besides the CPO's, charging station manufacturers are also relevant for this paper. Most CPOs do not manufacture charging stations themselves, they instead buy off-the-shelf models.
+
+\begin{figure}[ht]
+    \centering
+    \includesvg[width=0.99\linewidth]{pictures/charging-participants-scheme.drawio.svg}
+    \caption{Scheme of participants in EV charging infrastructure and operation}
+    \label{fig:ev-charging-participants}
+    \Description{Scheme of participants in EV charging infrastructure and operation}
+\end{figure}
+
+
 \subsection{Related Work}
 Previous research has identified numerous shortcomings with security aspects of charging communication \cite{lee_study_2014, bao_threat_2018, low_fast_2024, low_draindead_2025}, ranging from issues in the homeplug layer \cite{dudek-homeplugav-2015, dudek_v2g_2019, baker_losing_2019, kohler_brokenwire_2023, szakaly_short_2025, eder_charging_2025} up to vulnerabilities in the application layer \cite{loew_pnc_2026, conti_evexchange_2022}.
 %Latest research has identified shortcomings in the use of TLS and certificates with ISO 15118 allowing for man-in-the-middle attacks as well as plug and charge payment relaying even when transport layer security is used for securing charging communication \cite{szakaly_current_2025, loew_pnc_2026}.
@@ -119,19 +133,19 @@ Thus, while their research gives a good idea of the current cybersecurity state,
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Market Analysis Methodology} % Jakob
+\section{Market Analysis Methodology}
 The first step of the proposed methodology is a market analysis of the target region.
-The goal is to identify all charging stations, their manufacturers and their operators, in order to select a minimal set of stations for field testing that maximizes extrapolation coverage.
-The key observation enabling this approach is that charging stations of the same model typically support the same set of features, while the operator controls which features are actually enabled through configuration and certificate provisioning.
-Therefore, the combination of manufacturer and operator determines the expected security capabilities of a charging station.
+The goal is to identify all charging stations, their manufacturers and their operators, in order to select a minimal set of stations for field testing that maximizes extrapolation coverage. We demonstrate this methodology for Germany using openly available data sources, as described in the following subsections.
+A prerequisite for extrapolating the data is that the following two hypotheses are given:
 
-Charging stations can have one or more charging points, i.e., can serve one or more vehicles at the same time.
-For comparability individual charging points are compared rather than charging stations which can have varying numbers of points based on manufacturer and model.
-Charging stations are often part of charging parks, each run by one charge point operator (CPO).
-Operators run multiple parks, resulting in larger operators operating hundreds or even thousands of charge points.
-Additionally, most CPOs do not manufacture charging stations themselves, but instead buy off-the-shelf models.
+\begin{enumerate}
+    \item Charging Stations of the same model support the same set of features, while the CPO controls which features are enabled through configuration and certificate provisionig.
+    \item All CPO's have the same configuration on all Charging Stations from the same manufacturer.
+\end{enumerate}
 
-We demonstrate this methodology for Germany using openly available data sources, as described in the following subsections.
+Hypothesis one is necessary because the EVSE's operated by a CPO are set up and put into operation over time. So the charging stations have different manufacturing and installation dates. This difference must not influence the capabilities of the EVSE and also the configuration must be the same among one CPO. To support this thesis a few CPO's are tested more intensively, to get an overview of EVSE's from different manufacturing and set up dates.
+The second hypothesis is necessary to make sure, that the extrapolated data fits to all EVSE's of a manufacturer-CPO tuple. Both are supported by examining many charging stations from one CPO with different manufacturing/set-up dates and different models of a manufacturer. In addition to the data collected from the EVSE's the publicly available firmware images and configuration manuals \cite{alpitronic_gmbh_hyperdoc_nodate} of the most present charging station manufacturer in Germany shows, that all models of this manufacturer support the same features in theory. They all use the same software and can be configured the same way. So there should not be a limitation of some models to not support features like encrypted communication using TLS or Plug-and-Charge. For accessing this information an account must be created which can be done by everyone without needing special information or justification so far. Furthermore the certificate provisioning is done via the open charge point protocol (OCPP) by the CPO. This leads to the CPO can control whether an EVSE has a valid certificate and supports TLS or not.
+
 
 \iffalse
 \begin{figure}[ht]
