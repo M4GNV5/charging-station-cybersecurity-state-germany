@@ -31,10 +31,11 @@
 
 \begin{document}
 
-\title{Assessing Charging Station Cybersecurity: A Market-Analysis-Driven Methodology Applied to Germany}
+%\title{Assessing Charging Station Cybersecurity: A Market-Analysis-Driven Methodology Applied to Germany}
+\title{Charging Station Cybersecurity State - An Assessment Methodology}
 
 \author{Jakob L\"{o}w\orcidID{0009-0006-7088-8684} \and
-Lukas Eder \and
+Lukas Eder\orcidID{0009-0008-1579-3855} \and
 Alexander M\"{u}ller \and
 Hans-Joachim Hof\orcidID{0000-0002-6930-9271}}
 
@@ -104,17 +105,16 @@ The use of TLS prevents potential attackers from impersonating one communication
 %\subsection{TLS Communication}
 % TODO certificates, CAs, ...
 
-For a clear terminology throughout the paper, figure \ref{fig:ev-charging-participants} shows the participants in the charging process which are necessary for this paper. Charging stations can have one or more charging points, i.e., can serve one or more vehicles at the same time.
-For comparability individual charging points are compared rather than charging stations which can have varying numbers of points based on manufacturer, model, and hardware version.
+For a clear terminology throughout the paper, figure \ref{fig:ev-chraging-overview} shows the participants in the charging process which are necessary for this paper. Charging stations can have one or more charging points, i.e., can serve one or more vehicles at the same time.
+For comparability the numbers of individual charging points are compared rather than charging stations which can have varying numbers of points based on manufacturer, model, and hardware version.
 Charging stations are often part of charging parks, each run by one charge point operator (CPO).
-Operators run multiple parks, resulting in larger operators operating hundreds or even thousands of charge points. Besides the CPO's, charging station manufacturers are also relevant for this paper. Most CPOs do not manufacture charging stations themselves, they instead buy off-the-shelf models.
+Operators run multiple parks, resulting in larger operators operating hundreds or even thousands of charge points. The charging stations operated by a CPO also have a manufacturer which is not the CPO itself in general. Most CPOs do not manufacture charging stations themselves, they instead buy off-the-shelf models. Another participant in the charging process is the mobility operator (MO) which handles everything related to the billing process. Of course multiple roles (MO, CPO, manufacturer) could be at the same party/company but do not have to.
 
 \begin{figure}[ht]
     \centering
-    \includesvg[width=0.99\linewidth]{pictures/charging-participants-scheme.drawio.svg}
-    \caption{Scheme of participants in EV charging infrastructure and operation}
-    \label{fig:ev-charging-participants}
-    \Description{Scheme of participants in EV charging infrastructure and operation}
+    \includesvg[width=0.99\linewidth]{pictures/ev-charging-overview.drawio.svg}
+    \caption{Simplified overview of EV charging participants}
+    \label{fig:ev-chraging-overview}
 \end{figure}
 
 
@@ -139,12 +139,12 @@ The goal is to identify all charging stations, their manufacturers and their ope
 A prerequisite for extrapolating the data is that the following two hypotheses are given:
 
 \begin{enumerate}
-    \item Charging Stations of the same model support the same set of features, while the CPO controls which features are enabled through configuration and certificate provisionig.
-    \item All CPO's have the same configuration on all Charging Stations from the same manufacturer.
+    \item Charging Stations of the same manufacturer support the same set of features, while the CPO controls which features are enabled through configuration and certificate provisioning.
+    \item CPOs have the same configuration on all Charging Stations from the same manufacturer.
 \end{enumerate}
 
-Hypothesis one is necessary because the EVSE's operated by a CPO are set up and put into operation over time. So the charging stations have different manufacturing and installation dates. This difference must not influence the capabilities of the EVSE and also the configuration must be the same among one CPO. To support this thesis a few CPO's are tested more intensively, to get an overview of EVSE's from different manufacturing and set up dates.
-The second hypothesis is necessary to make sure, that the extrapolated data fits to all EVSE's of a manufacturer-CPO tuple. Both are supported by examining many charging stations from one CPO with different manufacturing/set-up dates and different models of a manufacturer. In addition to the data collected from the EVSE's the publicly available firmware images and configuration manuals \cite{alpitronic_gmbh_hyperdoc_nodate} of the most present charging station manufacturer in Germany shows, that all models of this manufacturer support the same features in theory. They all use the same software and can be configured the same way. So there should not be a limitation of some models to not support features like encrypted communication using TLS or Plug-and-Charge. For accessing this information an account must be created which can be done by everyone without needing special information or justification so far. Furthermore the certificate provisioning is done via the open charge point protocol (OCPP) by the CPO. This leads to the CPO can control whether an EVSE has a valid certificate and supports TLS or not.
+Hypothesis one is necessary because the EVSEs operated by a CPO are set up and put into operation over time. So the charging stations have different manufacturing and installation dates. This difference must not influence the capabilities of the EVSE and also the configuration must be the same among one CPO. To support this thesis a few CPOs are tested more intensively, to get an overview of EVSEs from different manufacturing and set up dates.
+The second hypothesis is necessary to make sure, that the extrapolated data fits to all EVSEs of a manufacturer-CPO tuple. Both are supported by examining many charging stations from one CPO with different manufacturing/set-up dates and different models of a manufacturer. In addition to the data collected from the EVSEs the publicly available but encrypted firmware images and configuration manuals \cite{alpitronic_gmbh_hyperdoc_nodate} of the most present charging station manufacturer in Germany gives some more insights. It shows, that all models of this manufacturer support the same features in theory. They all use the same software and can be configured the same way. So there should not be a limitation of some models to not support features like encrypted communication using TLS or Plug-and-Charge. For accessing this information an account must be created which can be done by everyone without no special information or authorization needed so far.
 
 
 \iffalse
@@ -181,7 +181,7 @@ However, there exist some mobility operators that do not operate all charging st
 The biggest one of them is NewMotion, which used to allow private individuals to register their publicly accessible charging stations allowing others to use their infrastructure and earn a share of the profit.
 While in theory this means charging stations in the NewMotion network could differ in configuration, this mainly applies to slow AC charging stations.
 DC fast charging stations included in the NewMotion network are mainly operated by Shell, which acquired NewMotion in 2021.
-Additionally, there are three other mobility operators that do not run charging stations themselves, but allow third parties to register stations in their network: \textit{be.energised}, \textit{Ladenetz}, and \textit{innogy}.
+Additionally, there are at least three other mobility operators that do not run charging stations themselves, but allow third parties to register stations in their network: \textit{be.energised}, \textit{Ladenetz}, \textit{Digital Charging Solutions}, and \textit{innogy}.
 None of these networks advertise support for plug and charge, which makes the availability of security controls such as TLS with those charging stations unlikely.
 We later validate this assumption with some of the CPOs using these networks.
 
@@ -211,7 +211,7 @@ Figure \ref{fig:manufacturers} shows an overview of the charging point market sh
 % TODO: enlarge label text size in figure below
 \begin{figure}[t]
     \centering
-    \includegraphics[width=0.99\linewidth]{pictures/manufacturers_0.01_to_1_spots}
+    \includegraphics[width=0.7\linewidth]{pictures/manufacturers_0.01_to_1_spots}
     \caption{Charging Station Manufacturers Market Share}
     \label{fig:manufacturers}
 \end{figure}
@@ -224,6 +224,7 @@ This concentration simplifies the planned security analysis of charging station 
 \begin{table}[ht]
     \caption{Charging Station Manufacturers per Network}
     \label{fig:network_manufacturers}
+    \centering
     \begin{tabular}{l c c l c c}
         CPOs & Points & Points (\%) & Manufacturer & Points (\%) \\
         \hline
@@ -359,13 +360,6 @@ Table \ref{fig:results} summarizes the observed protocol and security feature su
 The measurement results suggest that the lack of TLS deployment is not caused by technical limitations of the charging hardware, but by challenges in certificate provisioning and trust management. This conclusion is supported by the observation that charging stations from the same product families and in several cases even newer hardware revisions—exhibited differing TLS behavior. Specifically, EVSE models that did not establish TLS were observed alongside equivalent or older models from the same product line that successfully supported TLS, indicating that hardware capabilities alone do not explain the absence of TLS in practice.
 
 For TLS to be accepted by the vehicle, the EVSE certificate chain must terminate in a root CA trusted by the EV, as seen in Figure \ref{fig:ev-chraging-overview}. This effectively prevents the use of self-operated or newly created root CAs.
-
-\begin{figure}[ht]
-    \centering
-    \includesvg[width=0.99\linewidth]{pictures/ev-charging-overview.drawio.svg}
-    \caption{Simplified overview of EV charging participants}
-    \label{fig:ev-chraging-overview}
-\end{figure}
 
 At the time of writing, at least four operators of V2G public key infrastructures are known to provide trusted root CAs for ISO 15118 \cite{charin_charin_nodate, hubject_download_nodate, nexusgroup_identities_nodate, irdeto_irdeto_nodate}. However, within our dataset, only certificates issued under the Hubject V2G Root CA were observed. All other stations either operated without TLS or failed to present a certificate.
 
