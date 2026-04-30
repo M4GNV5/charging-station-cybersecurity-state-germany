@@ -29,13 +29,16 @@
 \usepackage{orcidlink}
 \renewcommand{\orcidID}[1]{\,\orcidlink{#1}}
 
+% reuse the same \thanks footnote for multiple authors (equal contribution)
+\newcommand\samethanks[1][\value{footnote}]{\footnotemark[#1]}
+
 \begin{document}
 
 %\title{Assessing Charging Station Cybersecurity: A Market-Analysis-Driven Methodology Applied to Germany}
 \title{Charging Station Cybersecurity State - An Assessment Methodology}
 
-\author{Jakob L\"{o}w\orcidID{0009-0006-7088-8684} \and
-Lukas Eder\orcidID{0009-0008-1579-3855} \and
+\author{Jakob L\"{o}w\thanks{Both authors contributed equally to this work.}\orcidID{0009-0006-7088-8684} \and
+Lukas Eder\samethanks \orcidID{0009-0008-1579-3855} \and
 Alexander M\"{u}ller \and
 Hans-Joachim Hof\orcidID{0000-0002-6930-9271}}
 
