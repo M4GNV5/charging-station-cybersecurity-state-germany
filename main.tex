@@ -56,7 +56,8 @@ However, with tens of thousands of fast charging points deployed in any given co
 This paper proposes a scalable, extrapolation-based methodology for assessing charging station cybersecurity at a national level.
 A market analysis identifies operator-manufacturer pairs, enabling the targeted selection of charging stations for field testing, whose results can then be extrapolated to all stations sharing the same combination.
 We demonstrate this methodology for Germany, covering over 40000 CCS charging points as of December 2025.
-Using a manageable number of field tests, we provide a qualified assessment of security control availability for more than half of all charging stations in the country.
+%Using a manageable number of field tests, we provide a qualified assessment of security control availability for more than half of all charging stations in the country.
+With a manageable number of field tests, our extrapolated data shows that only 14.2\% of german charging stations provide TLS-protected communication, despite widespread theoretical support.
 
 \keywords{Security \and Charging \and ISO\,15118 \and Electric Vehicles \and Plug and Charge \and CCS \and Fast Charging \and Rapid Charging \and TLS.}
 \end{abstract}
@@ -70,8 +71,10 @@ Recent papers have demonstrated the feasibility of man-in-the-middle attacks \ci
 Although current charging communication standards already include security controls that provide session authentication and could prevent such attacks, their use is currently optional.
 At present, there is no overview of what percentage of charging stations in the field today actually support these optional security controls.
 
-With tens of thousands of charging points deployed in any given country, individually testing each one is infeasible.
-This paper proposes an extrapolation-based methodology for assessing the cybersecurity state of charging infrastructure at scale: by performing a market analysis, specific charging stations are selected, allowing extrapolation from a small number of tested stations to an overview of the current cybersecurity posture of charging communication.
+% With tens of thousands of charging points deployed in any given country, individually testing each one is infeasible.
+% This paper proposes an extrapolation-based methodology for assessing the cybersecurity state of charging infrastructure at scale:
+Given the scale and heterogeneity of modern charging infrastructures, exhaustive security testing of all deployed charging stations is impractical. To address this challenge, we introduce an extrapolation-based methodology that leverages market structure and targeted measurements to assess the cybersecurity posture of charging infrastructure at national scale.
+By performing a market analysis, specific charging stations are selected, allowing extrapolation from a small number of tested stations to an overview of the current cybersecurity posture of charging communication.
 The methodology is based on two assumptions, which are validated later.
 Most charging point operators do not manufacture their own charging hardware.
 While there are thousands of fast charging stations in the field today, operated by hundreds of operators, the vast majority were built by a small number of manufacturers. The first assumption is therefore that EVSEs manufactured by the same company support the same set of features, e.g., TLS support.
@@ -79,6 +82,8 @@ The second assumption is that two charging stations built by the same manufactur
 Together, these assumptions imply that testing one charging station allows the test results to be extrapolated to all stations built by the same manufacturer and operated by the same company.
 
 We validate these assumptions and demonstrate the methodology for Germany, where it enables a qualified assessment of security control availability for more than half of all charging stations using a manageable number of field tests.
+
+Our analysis reveals a significant gap between the security mechanisms defined in standards and their deployment in practice. While most charging station hardware supports TLS-based secure communication, only a minority of stations in the field actually enable and successfully use these mechanisms. This indicates that the current security posture of charging infrastructure is primarily limited by operational and configuration challenges rather than technical capabilities.
 
 \section{Charging Communication Security} % Jakob
 In order to charge an electric vehicle, AC power from the grid has to be converted to an adequate DC voltage for charging the vehicle battery.
@@ -139,15 +144,18 @@ Thus, while their research gives a good idea of the current cybersecurity state,
 \section{Market Analysis Methodology}
 The first step of the proposed methodology is a market analysis of the target region.
 The goal is to identify all charging stations, their manufacturers, and their operators, in order to select a minimal set of stations for field testing that maximizes extrapolation coverage. We demonstrate this methodology for Germany using openly available data sources, as described in the following subsections.
-A prerequisite for extrapolating the data is that the following two hypotheses hold:
+A prerequisite for extrapolating the data is that the following two assumptions hold:
 
-\begin{enumerate}
-    \item Charging Stations of the same manufacturer support the same set of features, while the CPO controls which features are enabled through configuration and certificate provisioning.
-    \item CPOs use the same configuration on all Charging Stations from the same manufacturer.
-\end{enumerate}
+\begin{itemize}
+    \item A1: Charging Stations of the same manufacturer support the same set of features, while the CPO controls which features are enabled through configuration and certificate provisioning.
+    \item A2: CPOs use the same configuration on all Charging Stations from the same manufacturer.
+\end{itemize}
 
-The first hypothesis is necessary because the EVSEs operated by a CPO are set up and put into operation over time, so the charging stations have different manufacturing and installation dates. This difference must not influence the capabilities of the EVSE, and the configuration must also be consistent within one CPO. To support this thesis, a few CPOs are tested more intensively to obtain an overview of EVSEs from different manufacturing and setup dates.
-The second hypothesis is necessary to ensure that the extrapolated data applies to all EVSEs of a manufacturer-CPO tuple. Both are supported by examining many charging stations from a few CPOs with different manufacturing/setup dates and different models from a manufacturer, as described in Section \ref{sec:data-summary}. In addition to the data collected from the EVSEs, the publicly available (but encrypted) firmware images and configuration manuals \cite{alpitronic_gmbh_hyperdoc_nodate} of the most prevalent charging station manufacturer in Germany provide further insights. They show that all models of this manufacturer support the same features in theory. They all use the same software and can be configured in the same way. Thus, no model is technically prevented from supporting features such as encrypted communication using TLS or Plug-and-Charge. Accessing this information requires creating an account, which anyone can currently do without any special information or authorization.
+These assumptions are required to enable extrapolation from a limited number of field-tested charging stations to a larger population. Their validity is empirically evaluated in Section \ref{sec:assumption-validation} based on measurements across multiple manufacturers, models, installation years, and CPOs.
+
+
+%The first assumption is necessary because the EVSEs operated by a CPO are set up and put into operation over time, so the charging stations have different manufacturing and installation dates. This difference must not influence the capabilities of the EVSE, and the configuration must also be consistent within one CPO. To support this thesis, a few CPOs are tested more intensively to obtain an overview of EVSEs from different manufacturing and setup dates.
+%The second assumption is necessary to ensure that the extrapolated data applies to all EVSEs of a manufacturer-CPO tuple. Both are supported by examining many charging stations from a few CPOs with different manufacturing/setup dates and different models from a manufacturer, as described in Section \ref{sec:data-summary}. In addition to the data collected from the EVSEs, the publicly available (but encrypted) firmware images and configuration manuals \cite{alpitronic_gmbh_hyperdoc_nodate} of the most prevalent charging station manufacturer in Germany provide further insights. They show that all models of this manufacturer support the same features in theory. They all use the same software and can be configured in the same way. Thus, no model is technically prevented from supporting features such as encrypted communication using TLS or Plug-and-Charge. Accessing this information requires creating an account, which anyone can currently do without any special information or authorization.
 
 
 \iffalse
@@ -159,6 +167,47 @@ The second hypothesis is necessary to ensure that the extrapolated data applies 
 \end{figure}
 % describe schematic (Lukas)
 \fi
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Extrapolation-Based Assessment Methodology}
+
+This section formalizes the proposed methodology for assessing the cybersecurity state of charging infrastructure at scale. The approach combines market analysis with targeted field testing and extrapolation.
+
+The methodology consists of the following steps:
+
+\paragraph{Step 1: Data Acquisition.}
+Publicly available datasets are collected to obtain charging point locations, charge point operators (CPOs), and charging station manufacturers and models. In this work, data from the Bundesnetzagentur \cite{bundesnetzagentur_anzahl_2024} and goingelectric.de \cite{noauthor_dokumentation_nodate} are used.
+
+\paragraph{Step 2: Data Preprocessing.}
+The collected data is cleaned and normalized. This includes unifying inconsistent manufacturer labels (e.g., \textit{Tesla} vs.\ \textit{Supercharger}) and removing incomplete entries. The resulting dataset contains only charging points with known CPO and manufacturer assignments.
+
+\paragraph{Step 3: Clustering.}
+Charging points are grouped into clusters based on their CPO and manufacturer:
+\[
+\texttt{Cluster} = (\texttt{CPO}, \texttt{Manufacturer})
+\]
+Each cluster is assumed to represent a homogeneous configuration domain.
+
+\paragraph{Step 4: Sampling Strategy.}
+For each cluster, a subset of charging stations is selected for field testing. The selection aims to maximize coverage of charging points while minimizing the number of required tests. Priority is given to clusters with a large number of charging points.
+
+\paragraph{Step 5: Field Testing.}
+Selected charging stations are analyzed using the proposed EV-side testing device. The following properties are evaluated:
+\begin{itemize}
+    \item availability of TLS,
+    \item supported communication protocols (DIN SPEC 70121, ISO 15118-2),
+    \item presence of valid certificate chains.
+\end{itemize}
+
+\paragraph{Step 6: Extrapolation.}
+The results obtained from tested charging stations are extrapolated to all charging points within the same cluster. This is based on the assumption that charging stations within a cluster share identical capabilities and configuration.
+
+\paragraph{Step 7: Aggregation.}
+The extrapolated results are aggregated across all clusters to estimate the overall security posture of the charging infrastructure, including TLS deployment rates and protocol distribution at national scale.\\
+
+\noindent
+This structured approach enables scalable assessment of large charging infrastructures while requiring only a limited number of field measurements.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -224,11 +273,48 @@ Many charge point operators use \textit{Alpitronic} charging stations almost exc
 As shown in Table \ref{fig:network_manufacturers}, four of the five leading CPOs use Alpitronic charging stations for more than 90\% of their charging points; the fifth is Tesla, which builds its charging stations itself.
 This concentration simplifies the planned security analysis of charging stations in Germany.
 
-Among the analyzed CPO-manufacturer combinations, three CPOs were used to demonstrate the validity of the hypothesis that CPOs use the same configuration for all charging stations from the same manufacturer. This was examined using eight Alpitronic charging stations from EnBW at five different locations/charging parks. In addition, four Alpitronic and one Compleo charging station from Aral were tested at four locations, as well as one Alpitronic, one ABB, and one Tritium charging station from IONITY at three different locations. The charging stations were built between 2019 and 2025, and all CPO-manufacturer pairs showed identical results for TLS support.
-In addition, the existing data from \cite{szakaly_current_2025} was used to validate and extend our data in support of the hypothesis. Although that data is from the United Kingdom, Switzerland, and Hungary, the CPOs that also operate charging stations in these countries use the same configuration as the examined charging stations in Germany. This adds 22 ABB and three EKOenergetyka charging stations built between 2018 and 2022, all operated by IONITY. Other CPOs such as Allego and Fastned are also represented in this data and show the same charging station configuration. Thus, the hypothesis of identical configurations within a CPO can be considered valid.
-This showcases that the major CPOs relevant for our extrapolation use the same configuration for all of their charging stations.
 
-Furthermore, the analysis of the charging stations showed that all major manufacturers theoretically support TLS in their charging stations. We tested Alpitronic, ABB, and Tritium charging stations from 2019 to 2024 that supported TLS. Combined with the data from \cite{szakaly_current_2025}, this also includes charging stations from Efacec, EKOenergetyka, and ChargePoint built between 2018 and 2023. The fact that even the older charging stations support TLS leads to the assumption that all charging stations from a given manufacturer support TLS if at least one of them does. The final TLS capability therefore depends on the CPO's configuration, which is consistent with the first required hypothesis.
+
+
+\label{sec:assumption-validation}
+\subsection{Validation of Extrapolation Assumptions}
+
+The proposed methodology relies on two assumptions: (A1) charging stations from the same manufacturer provide the same set of communication capabilities, and (A2) charging stations operated by the same CPO are configured consistently within each manufacturer group.
+
+\paragraph{Validation of A1 (manufacturer capability consistency).}
+To evaluate (A1), charging stations from multiple manufacturers (Alpitronic, ABB, Tritium, Compleo, Efacec, EKOenergetyka, ChargePoint) were analyzed across different model generations and installation years (2018--2024). In all observed cases, charging stations from the same manufacturer supported the same set of communication capabilities at the protocol level.
+
+In particular, no case was observed in which two charging stations from the same manufacturer differed in their capability to support TLS. However, differences in TLS activation were observed and are attributed to operator-side configuration and certificate provisioning.
+
+Additionally, analysis of publicly available firmware documentation \cite{alpitronic_gmbh_hyperdoc_nodate} indicates that different models of a major manufacturer share a common software platform and configuration interface, further supporting this assumption.
+
+\paragraph{Validation of A2 (CPO configuration consistency).}
+To evaluate (A2), multiple charging stations from the same CPO--manufacturer combinations were tested across different locations and installation years. In total, 16 charging stations from three major CPOs were analyzed:
+\begin{itemize}
+    \item EnBW (Alpitronic): 8 stations across 5 locations
+    \item Aral (Alpitronic, Compleo): 5 stations across 4 locations
+    \item IONITY (Alpitronic, ABB, Tritium): 3 stations across 3 locations
+\end{itemize}
+
+Across all tested stations within each CPO--manufacturer pair, identical behavior regarding TLS support and supported protocols was observed, independent of installation year (2019--2025) and hardware model. This suggests a high degree of configuration standardization within each CPO.
+
+To further support this observation, measurement data from \cite{szakaly_current_2025} was incorporated. For overlapping CPOs (e.g., IONITY, Allego, Fastned), consistent configurations were observed across different European countries. This adds 25 additional charging stations (ABB and EKOenergetyka, 2018--2022) to the validation set.
+
+\paragraph{Limitations.}
+The validation is based on a finite number of sampled charging stations and may not capture all sources of variation. In particular, the following factors may influence the validity of the assumptions:
+\begin{itemize}
+    \item configuration changes over time (e.g., firmware updates or certificate rollouts),
+    \item regional differences within large CPOs,
+    \item temporary misconfigurations or partial deployments.
+\end{itemize}
+
+Therefore, the extrapolation results should be interpreted as an approximation of the current deployment state rather than an exact measurement. Nevertheless, the high consistency observed across all tested samples suggests that large-scale charging networks are operated with highly standardized configurations, supporting the feasibility of the proposed methodology.
+
+% Among the analyzed CPO-manufacturer combinations, three CPOs were used to demonstrate the validity of the assumption that CPOs use the same configuration for all charging stations from the same manufacturer. This was examined using eight Alpitronic charging stations from EnBW at five different locations/charging parks. In addition, four Alpitronic and one Compleo charging station from Aral were tested at four locations, as well as one Alpitronic, one ABB, and one Tritium charging station from IONITY at three different locations. The charging stations were built between 2019 and 2025, and all CPO-manufacturer pairs showed identical results for TLS support.
+% In addition, the existing data from \cite{szakaly_current_2025} was used to validate and extend our data in support of the assumption. Although that data is from the United Kingdom, Switzerland, and Hungary, the CPOs that also operate charging stations in these countries use the same configuration as the examined charging stations in Germany. This adds 22 ABB and three EKOenergetyka charging stations built between 2018 and 2022, all operated by IONITY. Other CPOs such as Allego and Fastned are also represented in this data and show the same charging station configuration. Thus, the assumption of identical configurations within a CPO can be considered valid.
+% This showcases that the major CPOs relevant for our extrapolation use the same configuration for all of their charging stations.
+
+% Furthermore, the analysis of the charging stations showed that all major manufacturers theoretically support TLS in their charging stations. We tested Alpitronic, ABB, and Tritium charging stations from 2019 to 2024 that supported TLS. Combined with the data from \cite{szakaly_current_2025}, this also includes charging stations from Efacec, EKOenergetyka, and ChargePoint built between 2018 and 2023. The fact that even the older charging stations support TLS leads to the assumption that all charging stations from a given manufacturer support TLS if at least one of them does. The final TLS capability therefore depends on the CPO's configuration, which is consistent with the first required assumption.
 
 % TODO: remove MOs - only CPOs are relevant
 \begin{table}[ht]
@@ -366,6 +452,7 @@ All information relevant for protocol selection and security evaluation—includ
 % maybe say we need something like letsencrypt? Free and easy accessable Certificates
 
 Table \ref{fig:results} summarizes the observed protocol and security feature support across the analyzed CCS charging stations. As expected for CCS EVSEs, all tested charging stations implement DIN SPEC 70121 while some also support ISO 15118-2. In contrast, the practical use of Transport Layer Security (TLS) is limited. Although ISO 15118-2 allows TLS for secure communication, only a small fraction of the measured charging stations successfully established TLS-protected sessions. In most cases, TLS was either disabled or not operational.
+Our extrapolation specifically shows, that only 14.2\% of german charging stations provide TLS secured charging communication.
 
 The measurement results suggest that the lack of TLS deployment is not caused by technical limitations of the charging hardware, but by challenges in certificate provisioning and trust management. This conclusion is supported by the observation that charging stations from the same product families—and in several cases even newer hardware revisions—exhibited differing TLS behavior. Specifically, EVSE models that did not establish TLS were observed alongside equivalent or older models from the same product line that successfully supported TLS, indicating that hardware capabilities alone do not explain the absence of TLS in practice.
 
