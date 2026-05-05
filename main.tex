@@ -34,8 +34,9 @@
 
 \begin{document}
 
-%\title{Assessing Charging Station Cybersecurity: A Market-Analysis-Driven Methodology Applied to Germany}
-\title{Charging Station Cybersecurity State - An Assessment Methodology}
+\title{Assessing Charging Station Cybersecurity: A Market-Analysis-Driven Methodology Applied to Germany}
+\titlerunning{Charging Station Cybersecurity Assessment Methodology}
+%\title{Charging Station Cybersecurity State - An Assessment Methodology}
 
 \iffalse
 \author{Jakob L\"{o}w\thanks{Both authors contributed equally to this work.}\orcidID{0009-0006-7088-8684} \and
@@ -129,53 +130,42 @@ Operators run multiple parks, resulting in larger operators operating hundreds o
 \end{figure}
 
 
-\subsection{Related Work}
-Previous research has identified numerous shortcomings in the security aspects of charging communication \cite{lee_study_2014, bao_threat_2018, low_fast_2024, low_draindead_2025}, ranging from issues in the HomePlug layer \cite{dudek-homeplugav-2015, dudek_v2g_2019, baker_losing_2019, kohler_brokenwire_2023, szakaly_short_2025, eder_charging_2025} up to vulnerabilities in the application layer \cite{loew_pnc_2026, conti_evexchange_2022}.
-%Latest research has identified shortcomings in the use of TLS and certificates with ISO 15118 allowing for man-in-the-middle attacks as well as plug and charge payment relaying even when transport layer security is used for securing charging communication \cite{szakaly_current_2025, loew_pnc_2026}.
-Many publications propose the use of additional security controls for securing the initialization steps of charging communication \cite{szakaly_short_2025, loew_pnc_2026, dudek-homeplugav-2015}.
+\section{Related Work}
+Prior surveys and threat analyses have examined the attack surface of ISO 15118 and CCS-based fast charging \cite{lee_study_2014, bao_threat_2018, low_fast_2024}.
+At the powerline and physical layer, concrete attacks have been demonstrated, including practical exploitation of HomePlug AV \cite{dudek-homeplugav-2015}, powerline-based command injection against V2G charging \cite{dudek_v2g_2019}, passive PHY-layer eavesdropping of CCS sessions \cite{baker_losing_2019}, wireless denial-of-service via signal interference \cite{kohler_brokenwire_2023}, and wireless SDR-based man-in-the-middle attacks including TLS stripping \cite{szakaly_dception_2026}.
+A separate line of work targets the powerline modems themselves: these have been shown to expose configuration and data-extraction interfaces over the powerline \cite{szakaly_short_2025}, a primitive that has subsequently been leveraged to install filter and firewall rules enabling sniffing and man-in-the-middle attacks on the charging session \cite{eder_charging_2025}.
+At the application layer, relay attacks against the charging protocol \cite{conti_evexchange_2022} and plug-and-charge payment-authentication relays \cite{loew_pnc_2026} have been used to commit payment fraud.
+While most of these works propose new countermeasures alongside the vulnerabilities they identify, the basic security mechanisms already specified in the charging standards — most importantly TLS for authentication and encryption — are themselves only optional and require support from both the vehicle and the charging station to take effect.
+Whether deployed charging stations actually enable these standardized mechanisms is an empirical question that has so far received only limited attention; this paper argues that closing the deployment gap for these existing controls is at least as pressing as proposing new ones.
 
-While security controls such as the use of transport layer security for authenticating and encrypting charging communication are already present in the standard today, both vehicles and charging stations need to support each security control in order to utilize it in a communication session.
-While new security controls could further improve the state of cybersecurity in charging communication, to the best of our knowledge there is no analysis of which security controls are supported and in use by charging stations in the field today.
-
-Szakály et al. \cite{szakaly_current_2025} tested almost 400 charging stations for their supported protocols and security controls; the tested charging stations were picked more or less randomly across different countries in Europe, without a specific focus on testing stations from all charge point operators or manufacturers.
-Thus, while their research gives a good idea of the current cybersecurity state, it does not allow for extrapolation to all charging stations in a given region or country.
+Szakály et al. \cite{szakaly_current_2025} present the closest prior measurement study.
+The authors tested almost 400 charging stations across the United Kingdom, Switzerland, and Hungary for supported communication protocols and security controls.
+Their sample is opportunistic rather than stratified: stations were measured as accessible, without targeted selection by charge point operator or hardware manufacturer.
+As a result, their work establishes that TLS deployment varies significantly between operators and documents concrete configuration shortcomings, but it cannot quantify how prevalent each configuration is within a given country or region.
+The methodology proposed in this paper is designed for exactly this question: by stratifying field tests along the (CPO, manufacturer) dimensions that, as shown in Section~\ref{sec:assumption-validation}, govern configuration in practice, we extrapolate from a small sample to national-scale deployment estimates.
+The two approaches are complementary; we in fact incorporate 25 of the charging stations measured by Szakály et al.\ into our assumption-validation set in Section~\ref{sec:assumption-validation}, where their cross-country measurements of overlapping CPOs strengthen the case that configurations are consistent within a (CPO, manufacturer) pair across borders.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Market Analysis Methodology}
-The first step of the proposed methodology is a market analysis of the target region.
-The goal is to identify all charging stations, their manufacturers, and their operators, in order to select a minimal set of stations for field testing that maximizes extrapolation coverage. We demonstrate this methodology for Germany using openly available data sources, as described in the following subsections.
-A prerequisite for extrapolating the data is that the following two assumptions hold:
+The proposed methodology combines a market analysis of the target region with targeted field testing and extrapolation to assess the cybersecurity state of charging infrastructure at scale.
+The goal is to identify all charging stations, their manufacturers, and their operators, in order to select a minimal set of stations for field testing that maximizes extrapolation coverage.
+We demonstrate this methodology for Germany using openly available data sources, as described in the following subsections.
+
+Extrapolating from a limited number of field-tested charging stations to a larger population requires two assumptions to hold:
 
 \begin{itemize}
     \item A1: Charging Stations of the same manufacturer support the same set of features, while the CPO controls which features are enabled through configuration and certificate provisioning.
     \item A2: CPOs use the same configuration on all Charging Stations from the same manufacturer.
 \end{itemize}
 
-These assumptions are required to enable extrapolation from a limited number of field-tested charging stations to a larger population. Their validity is empirically evaluated in Section \ref{sec:assumption-validation} based on measurements across multiple manufacturers, models, installation years, and CPOs.
-
-
-%The first assumption is necessary because the EVSEs operated by a CPO are set up and put into operation over time, so the charging stations have different manufacturing and installation dates. This difference must not influence the capabilities of the EVSE, and the configuration must also be consistent within one CPO. To support this thesis, a few CPOs are tested more intensively to obtain an overview of EVSEs from different manufacturing and setup dates.
-%The second assumption is necessary to ensure that the extrapolated data applies to all EVSEs of a manufacturer-CPO tuple. Both are supported by examining many charging stations from a few CPOs with different manufacturing/setup dates and different models from a manufacturer, as described in Section \ref{sec:data-summary}. In addition to the data collected from the EVSEs, the publicly available (but encrypted) firmware images and configuration manuals \cite{alpitronic_gmbh_hyperdoc_nodate} of the most prevalent charging station manufacturer in Germany provide further insights. They show that all models of this manufacturer support the same features in theory. They all use the same software and can be configured in the same way. Thus, no model is technically prevented from supporting features such as encrypted communication using TLS or Plug-and-Charge. Accessing this information requires creating an account, which anyone can currently do without any special information or authorization.
-
-
-\iffalse
-\begin{figure}[ht]
-    \centering
-    \includesvg[width=0.99\linewidth]{pictures/charging-participants-scheme.drawio.svg}
-    \caption{Scheme of participants in EV charging infrastructure and operation}
-    \label{fig:iso15118-certs}
-\end{figure}
-% describe schematic (Lukas)
-\fi
+The validity of these assumptions is empirically evaluated in Section \ref{sec:assumption-validation} based on measurements across multiple manufacturers, models, installation years, and CPOs.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{Extrapolation-Based Assessment Methodology}
-
-This section formalizes the proposed methodology for assessing the cybersecurity state of charging infrastructure at scale. The approach combines market analysis with targeted field testing and extrapolation.
 
 The methodology consists of the following steps:
 
