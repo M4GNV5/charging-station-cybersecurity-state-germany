@@ -57,7 +57,7 @@ This paper proposes a scalable, extrapolation-based methodology for assessing ch
 A market analysis identifies operator-manufacturer pairs, enabling the targeted selection of charging stations for field testing, whose results can then be extrapolated to all stations sharing the same combination.
 We demonstrate this methodology for Germany, covering over 40000 CCS charging points as of December 2025.
 %Using a manageable number of field tests, we provide a qualified assessment of security control availability for more than half of all charging stations in the country.
-With a manageable number of field tests, our extrapolated data shows that only 14.2\% of german charging stations provide TLS-protected communication, despite widespread theoretical support.
+With a manageable number of field tests, our extrapolated data examines 51.85\% of german CCS charging stations. It shows that only 27.38\% of charging stations in our scope provide TLS-protected communication, despite widespread theoretical support.
 
 \keywords{Security \and Charging \and ISO\,15118 \and Electric Vehicles \and Plug and Charge \and CCS \and Fast Charging \and Rapid Charging \and TLS.}
 \end{abstract}
@@ -176,23 +176,28 @@ This section formalizes the proposed methodology for assessing the cybersecurity
 
 The methodology consists of the following steps:
 
-\paragraph{Step 1: Data Acquisition.}
-Publicly available datasets are collected to obtain charging point locations, charge point operators (CPOs), and charging station manufacturers and models. In this work, data from the Bundesnetzagentur \cite{bundesnetzagentur_anzahl_2024} and goingelectric.de \cite{noauthor_dokumentation_nodate} are used.
+\noindent
+Step 1 - Data Acquisition:
+Publicly available datasets are collected to obtain charging point locations, charge point operators (CPOs), and charging station manufacturers and models. In this work, data from the Bundesnetzagentur \cite{bundesnetzagentur_anzahl_2024} and goingelectric.de \cite{noauthor_dokumentation_nodate} are used.\\
 
-\paragraph{Step 2: Data Preprocessing.}
-The collected data is cleaned and normalized. This includes unifying inconsistent manufacturer labels (e.g., \textit{Tesla} vs.\ \textit{Supercharger}) and removing incomplete entries. The resulting dataset contains only charging points with known CPO and manufacturer assignments.
+\noindent
+Step 2 - Data Preprocessing:
+The collected data is cleaned and normalized. This includes unifying inconsistent manufacturer labels (e.g., \textit{Tesla} vs.\ \textit{Supercharger}) and removing incomplete entries. The resulting dataset contains only charging points with known CPO and manufacturer assignments.\\
 
-\paragraph{Step 3: Clustering.}
+\noindent
+Step 3 - Clustering:
 Charging points are grouped into clusters based on their CPO and manufacturer:
 \[
 \texttt{Cluster} = (\texttt{CPO}, \texttt{Manufacturer})
 \]
-Each cluster is assumed to represent a homogeneous configuration domain.
+Each cluster is assumed to represent a homogeneous configuration domain.\\
 
-\paragraph{Step 4: Sampling Strategy.}
-For each cluster, a subset of charging stations is selected for field testing. The selection aims to maximize coverage of charging points while minimizing the number of required tests. Priority is given to clusters with a large number of charging points.
+\noindent
+Step 4 - Sampling Strategy:
+For each cluster, a subset of charging stations is selected for field testing. The selection aims to maximize coverage of charging points while minimizing the number of required tests. Priority is given to clusters with a large number of charging points.\\
 
-\paragraph{Step 5: Field Testing.}
+\noindent
+Step 5 - Field Testing:
 Selected charging stations are analyzed using the proposed EV-side testing device. The following properties are evaluated:
 \begin{itemize}
     \item availability of TLS,
@@ -200,10 +205,12 @@ Selected charging stations are analyzed using the proposed EV-side testing devic
     \item presence of valid certificate chains.
 \end{itemize}
 
-\paragraph{Step 6: Extrapolation.}
-The results obtained from tested charging stations are extrapolated to all charging points within the same cluster. This is based on the assumption that charging stations within a cluster share identical capabilities and configuration.
+\noindent
+Step 6 - Extrapolation:
+The results obtained from tested charging stations are extrapolated to all charging points within the same cluster. This is based on the assumption that charging stations within a cluster share identical capabilities and configuration.\\
 
-\paragraph{Step 7: Aggregation.}
+\noindent
+Step 7 - Aggregation:
 The extrapolated results are aggregated across all clusters to estimate the overall security posture of the charging infrastructure, including TLS deployment rates and protocol distribution at national scale.\\
 
 \noindent
@@ -452,7 +459,7 @@ All information relevant for protocol selection and security evaluation—includ
 % maybe say we need something like letsencrypt? Free and easy accessable Certificates
 
 Table \ref{fig:results} summarizes the observed protocol and security feature support across the analyzed CCS charging stations. As expected for CCS EVSEs, all tested charging stations implement DIN SPEC 70121 while some also support ISO 15118-2. In contrast, the practical use of Transport Layer Security (TLS) is limited. Although ISO 15118-2 allows TLS for secure communication, only a small fraction of the measured charging stations successfully established TLS-protected sessions. In most cases, TLS was either disabled or not operational.
-Our extrapolation specifically shows, that only 14.2\% of german charging stations provide TLS secured charging communication.
+Our extrapolation covers 51.85\% of german charging stations and specifically shows, that only 27.38\% of them provide TLS secured charging communication. So we are 
 
 The measurement results suggest that the lack of TLS deployment is not caused by technical limitations of the charging hardware, but by challenges in certificate provisioning and trust management. This conclusion is supported by the observation that charging stations from the same product families—and in several cases even newer hardware revisions—exhibited differing TLS behavior. Specifically, EVSE models that did not establish TLS were observed alongside equivalent or older models from the same product line that successfully supported TLS, indicating that hardware capabilities alone do not explain the absence of TLS in practice.
 
