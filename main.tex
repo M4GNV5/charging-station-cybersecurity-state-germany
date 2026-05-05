@@ -279,7 +279,7 @@ This concentration simplifies the planned security analysis of charging stations
 \label{sec:assumption-validation}
 \subsection{Validation of Extrapolation Assumptions}
 
-The proposed methodology relies on two assumptions: (A1) charging stations from the same manufacturer provide the same set of communication capabilities, and (A2) charging stations operated by the same CPO are configured consistently within each manufacturer group.
+The proposed methodology relies on two assumptions: (A1) charging stations from the same manufacturer provide the same set of communication capabilities, and (A2) charging stations operated by the same CPO are configured consistently within each manufacturer group. The data used for the validation can be found in the repository linked at the end of section \ref{sec:test-results}.
 
 \paragraph{Validation of A1 (manufacturer capability consistency).}
 To evaluate (A1), charging stations from multiple manufacturers (Alpitronic, ABB, Tritium, Compleo, Efacec, EKOenergetyka, ChargePoint) were analyzed across different model generations and installation years (2018--2024). In all observed cases, charging stations from the same manufacturer supported the same set of communication capabilities at the protocol level.
@@ -444,6 +444,7 @@ The first test allows the detection of TLS support and the availability of certi
 
 All information relevant for protocol selection and security evaluation -- including the supported and selected communication standards, the availability of secured communication, and the use of digital certificates -- is exchanged during these early stages of the communication process. As no additional information required for the intended analysis is negotiated beyond this point, the test process is deliberately terminated after the successful completion of these steps. This controlled termination ensures that the charging session does not proceed to energy transfer, resulting in the desired behavior that the EVSE does not output charging voltage.
 
+\label{sec:test-results}
 \section{Test Results}
 Table \ref{fig:results} summarizes the observed protocol and security feature support across the analyzed CCS charging stations.
 As expected for CCS EVSEs, all tested charging stations implement DIN SPEC 70121 while most also support ISO 15118-2. In contrast, the practical use of TLS is limited.
