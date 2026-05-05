@@ -81,7 +81,7 @@ Given the scale and heterogeneity of modern charging infrastructures, exhaustive
 By performing a market analysis, specific charging stations are selected, allowing extrapolation from a small number of tested stations to an overview of the current cybersecurity posture of charging communication.
 The methodology is based on two assumptions, which are validated later.
 Most charging point operators do not manufacture their own charging hardware.
-While there are thousands of fast charging stations in the field today, operated by hundreds of operators, the vast majority were built by a small number of manufacturers. The first assumption is therefore that EVSEs manufactured by the same company support the same set of features, e.g., TLS support.
+While there are thousands of fast charging stations in the field today, operated by hundreds of operators, the vast majority were built by a small number of manufacturers. The first assumption is therefore that charging stations manufactured by the same company support the same set of features, e.g. support for transport layer security (TLS).
 The second assumption is that two charging stations built by the same manufacturer and operated by the same company use the same configurations and thus support the same set of security controls.
 Together, these assumptions imply that testing one charging station allows the test results to be extrapolated to all stations built by the same manufacturer and operated by the same company.
 
@@ -96,7 +96,7 @@ For fast charging stations, this AC to DC conversion happens outside of the vehi
 Therefore, the vehicle needs to be able to communicate with the charging station and exchange safety parameters.
 
 The leading standard for charging communication in Europe is ISO 15118 \cite{isoiec_isoiec_2012, isoiec_isoiec_2012-1, isoiec_isoiec_2012_20}.
-The standard builds on common communication protocols such as powerline communication, IPv6, and transport layer security (TLS).
+The standard builds on common communication protocols such as powerline communication, IPv6, and Transport Layer Security.
 Figure \ref{fig:iso15118-osi} shows the communication technology used in ISO 15118 for each of the open systems interconnect (OSI) model layers.
 The initialization steps, namely signal level attenuation characterization (SLAC) and the service discovery protocol (SDP), are designed specifically for charging communication.
 SLAC is used to form a joint powerline network between the vehicle and the charging station.
@@ -135,7 +135,7 @@ Prior surveys and threat analyses have examined the attack surface of ISO 15118 
 At the powerline and physical layer, concrete attacks have been demonstrated, including practical exploitation of HomePlug AV \cite{dudek-homeplugav-2015}, powerline-based command injection against V2G charging \cite{dudek_v2g_2019}, passive PHY-layer eavesdropping of CCS sessions \cite{baker_losing_2019}, wireless denial-of-service via signal interference \cite{kohler_brokenwire_2023}, and wireless SDR-based man-in-the-middle attacks including TLS stripping \cite{szakaly_dception_2026}.
 A separate line of work targets the powerline modems themselves: these have been shown to expose configuration and data-extraction interfaces over the powerline \cite{szakaly_short_2025}, a primitive that has subsequently been leveraged to install filter and firewall rules enabling sniffing and man-in-the-middle attacks on the charging session \cite{eder_charging_2025}.
 At the application layer, relay attacks against the charging protocol \cite{conti_evexchange_2022} and plug-and-charge payment-authentication relays \cite{loew_pnc_2026} have been used to commit payment fraud.
-While most of these works propose new countermeasures alongside the vulnerabilities they identify, the basic security mechanisms already specified in the charging standards — most importantly TLS for authentication and encryption — are themselves only optional and require support from both the vehicle and the charging station to take effect.
+While most of these works propose new countermeasures alongside the vulnerabilities they identify, the basic security mechanisms already specified in the charging standards -- most importantly TLS for authentication and encryption -- are themselves only optional and require support from both the vehicle and the charging station to take effect.
 Whether deployed charging stations actually enable these standardized mechanisms is an empirical question that has so far received only limited attention; this paper argues that closing the deployment gap for these existing controls is at least as pressing as proposing new ones.
 
 Szakály et al. \cite{szakaly_current_2025} present the closest prior measurement study.
@@ -230,9 +230,9 @@ For each of these charging points, the charging station manufacturer, the model,
 In most cases, the charge point operator is identical to the mobility operator handling the billing of charging sessions.
 However, some mobility operators do not operate all charging stations themselves, but instead allow third parties to register charging stations within their network. %
 % TODO, should be include the below? Or just ignore it?
-The largest of these is NewMotion, which used to allow private individuals to register their publicly accessible charging stations, enabling others to use their infrastructure in exchange for a share of the profit.
-While in theory this means that charging stations in the NewMotion network could differ in configuration, this mainly applies to slow AC charging stations.
-DC fast charging stations included in the NewMotion network are mainly operated by Shell, which acquired NewMotion in 2021.
+The largest of these is \textit{NewMotion}, which used to allow private individuals to register their publicly accessible charging stations, enabling others to use their infrastructure in exchange for a share of the profit.
+While in theory this means that charging stations in the \textit{NewMotion} network could differ in configuration, this mainly applies to slow AC charging stations.
+DC fast charging stations included in the \textit{NewMotion} network are mainly operated by Shell, which acquired \textit{NewMotion} in 2021.
 Additionally, there are at least three other mobility operators that do not run charging stations themselves, but allow third parties to register stations in their network: \textit{be.energised}, \textit{Ladenetz}, and \textit{innogy}.
 None of these networks advertise support for plug and charge, which makes the availability of security controls such as TLS in those charging stations unlikely.
 We later validate this assumption with some of the CPOs that use these networks.
@@ -242,10 +242,10 @@ We later validate this assumption with some of the CPOs that use these networks.
 \label{sec:data-summary}
 \subsection{Data Summary} % Jakob
 The collected data shows a large number of small and medium-sized mobility and charge point operators.
-Many traditional companies active in the energy sector, such as EnBW, EWE, allego, innogy, Vattenfall, E.ON, and TEAG, have invested in the electric vehicle charging market.
-Automotive players are also among the top charge point operators, including Tesla, Volkswagen (as Elli), and various other carmakers through IONITY.
-Retail chains such as Lidl, Aldi, Kaufland, and Edeka have built charging stations at their existing locations.
-Lastly, players from the fossil energy sector, such as Aral with Aral Pulse and Shell through NewMotion, are also among the top mobility operators in Germany.
+Many traditional companies active in the energy sector, such as \textit{EnBW}, \textit{EWE}, \textit{allego}, \textit{innogy}, \textit{Vattenfall}, \textit{E.ON}, and \textit{TEAG}, have invested in the electric vehicle charging market.
+Automotive players are also among the top charge point operators, including \textit{Tesla}, \textit{Volkswagen} (as \textit{Elli}), and various other carmakers through \textit{IONITY}.
+Retail chains such as \textit{Lidl}, \textit{Aldi}, \textit{Kaufland}, and \textit{Edeka} have built charging stations at their existing locations.
+Lastly, players from the fossil energy sector, such as \textit{Aral} with \textit{Aral Pulse} and \textit{Shell} through \textit{NewMotion}, are also among the top mobility operators in Germany.
 
 \iffalse
 \begin{figure}[t]
@@ -412,7 +412,7 @@ edeka & 440 & 1.1 & compleo  & 84.1 \\
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Charging Station Testing Device} % Lukas
-To analyze the supported communication protocols and security mechanisms of CCS charging stations under real-world conditions, a dedicated charging station testing device was developed. The device is designed to emulate the EV-side communication behavior required for standardized high-level charging communication, while deliberately excluding any energy transfer functionality. This enables systematic, reproducible, and safe measurements of protocol support, TLS availability, and certificate deployment across different EVSEs without interacting with high-voltage components. The following subsections describe the hardware and software architecture of the testing device in detail.
+To analyze the supported communication protocols and security mechanisms of CCS charging stations under real-world conditions, a dedicated charging station testing device was developed. The device is designed to emulate the EV-side communication behavior required for standardized high-level charging communication, while deliberately excluding any energy transfer functionality. This enables systematic, reproducible, and safe measurements of protocol support, TLS availability, and certificate deployment across different electric vehicle supply equipments (EVSE) without interacting with high-voltage components. The following subsections describe the hardware and software architecture of the testing device in detail.
 
 \subsection{Hardware Setup}
 We designed our testing device to be portable. It emulates the EV side required for charging communication analysis. The system can be operated in a fully mobile manner, requiring only the test device itself and an external power bank, which enables flexible deployment independent of fixed laboratory infrastructure.
@@ -442,16 +442,16 @@ To systematically evaluate EVSE behavior under different communication and secur
 
 The first test allows the detection of TLS support and the availability of certificates on the EVSE side. Tests 1, 2, and 4 check for HLC communication protocol availability. Test 3 checks for the EVSE's preferred communication protocol.
 
-All information relevant for protocol selection and security evaluation—including the supported and selected communication standards, the availability of secured communication, and the use of digital certificates—is exchanged during these early stages of the communication process. As no additional information required for the intended analysis is negotiated beyond this point, the test process is deliberately terminated after the successful completion of these steps. This controlled termination ensures that the charging session does not proceed to energy transfer, resulting in the desired behavior that the EVSE does not output charging voltage.
+All information relevant for protocol selection and security evaluation -- including the supported and selected communication standards, the availability of secured communication, and the use of digital certificates -- is exchanged during these early stages of the communication process. As no additional information required for the intended analysis is negotiated beyond this point, the test process is deliberately terminated after the successful completion of these steps. This controlled termination ensures that the charging session does not proceed to energy transfer, resulting in the desired behavior that the EVSE does not output charging voltage.
 
 \section{Test Results}
 Table \ref{fig:results} summarizes the observed protocol and security feature support across the analyzed CCS charging stations.
-As expected for CCS EVSEs, all tested charging stations implement DIN SPEC 70121 while most also support ISO 15118-2. In contrast, the practical use of Transport Layer Security (TLS) is limited.
+As expected for CCS EVSEs, all tested charging stations implement DIN SPEC 70121 while most also support ISO 15118-2. In contrast, the practical use of TLS is limited.
 Although ISO 15118-2 allows TLS for secure communication, only a small fraction of the measured charging stations successfully established TLS-protected sessions. In most cases, TLS was either disabled or not operational.
 Our extrapolation covers 51.8\% of German charging stations and specifically shows that only 27.4\% of them provide TLS-secured charging communication.
 
 The measurement results suggest that the lack of TLS deployment is not caused by technical limitations of the charging hardware, but by challenges in certificate provisioning and trust management.
-This conclusion is supported by the observation that charging stations from the same product families—and in several cases even newer hardware revisions—exhibited differing TLS behavior.
+This conclusion is supported by the observation that charging stations from the same product families -- and in several cases even newer hardware revisions -- exhibited differing TLS behavior.
 Specifically, EVSE models that did not establish TLS were observed alongside equivalent or older models from the same product line that successfully supported TLS, indicating that hardware capabilities alone do not explain the absence of TLS in practice.
 
 For TLS to be accepted by the vehicle, the EVSE certificate chain must terminate in a root CA trusted by the EV.
