@@ -34,11 +34,12 @@
 
 \begin{document}
 
-\title{Assessing Charging Station Cybersecurity: A Market-Analysis-Driven Methodology Applied to Germany}
+%\title{Assessing Charging Station Cybersecurity: A Market-Analysis-Driven Methodology Applied to Germany}
+\title{Market-Analysis-Driven Methodology for Assessing Charging Station Cybersecurity}
 \titlerunning{Charging Station Cybersecurity Assessment Methodology}
 %\title{Charging Station Cybersecurity State - An Assessment Methodology}
 
-\iffalse
+%\iffalse
 \author{Jakob L\"{o}w\thanks{Both authors contributed equally to this work.}\orcidID{0009-0006-7088-8684} \and
 Lukas Eder\samethanks \orcidID{0009-0008-1579-3855} \and
 Alexander M\"{u}ller \and
@@ -49,9 +50,9 @@ Hans-Joachim Hof\orcidID{0000-0002-6930-9271}}
 \institute{Technische Hochschule Ingolstadt, Security in Mobility,\\
 Ingolstadt, Germany\\
 \email{\{jakob.loew,lukas.eder,hof\}@thi.de}}
-\fi
+%\fi
 
-\author{anonymized}
+%\author{anonymized}
 
 \maketitle
 
@@ -89,7 +90,7 @@ We validate these assumptions and demonstrate the methodology for Germany, where
 
 Our analysis reveals a significant gap between the security mechanisms defined in standards and their deployment in practice. While most charging station hardware supports TLS-based secure communication, only a minority of stations in the field actually enable and successfully use these mechanisms. This indicates that the current security posture of charging infrastructure is primarily limited by operational and configuration challenges rather than technical capabilities.
 
-\section{Charging Communication Security} % Jakob
+\section{Charging Communication Security}
 In order to charge an electric vehicle, AC power from the grid has to be converted to an adequate DC voltage for charging the vehicle battery.
 In addition, safety parameters such as maximum current, temperature constraints, and voltage limits need to be followed.
 For fast charging stations, this AC to DC conversion happens outside of the vehicle, inside the charging station.
@@ -187,7 +188,9 @@ Each cluster is assumed to represent a homogeneous configuration domain.\\
 
 \noindent
 Step 4 - Sampling Strategy:
-For each cluster, a subset of charging stations is selected for field testing. The selection aims to maximize coverage of charging points while minimizing the number of required tests. Priority is given to clusters with a large number of charging points.\\
+Clusters were ranked according to the number of charging points represented in the dataset.
+Starting with the largest clusters, charging stations were selected for testing within a reachable distance from our office.
+The selection aims to maximize coverage of charging points while minimizing the number of required tests.
 
 \noindent
 Step 5 - Field Testing:
@@ -211,7 +214,7 @@ This structured approach enables scalable assessment of large charging infrastru
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\subsection{Data Collection} % Jakob
+\subsection{Data Collection}
 The proposed extrapolation of charging station tests requires quantified knowledge about charging points, manufacturers, and charge point operators.
 While official sources such as the charging station list provided by the federal network agency \cite{bundesnetzagentur_ladekarte_nodate} exist, these include only operator and connector information and lack details about the hardware used.
 Therefore, the official data must be enriched with additional sources in order to obtain a fully featured dataset.
@@ -239,13 +242,13 @@ We later validate this assumption with some of the CPOs that use these networks.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\subsection{Data Summary}
 \label{sec:data-summary}
-\subsection{Data Summary} % Jakob
-The collected data shows a large number of small and medium-sized mobility and charge point operators.
+The collected data shows a large number of small and medium-sized charge point operators.
 Many traditional companies active in the energy sector, such as \textit{EnBW}, \textit{EWE}, \textit{allego}, \textit{innogy}, \textit{Vattenfall}, \textit{E.ON}, and \textit{TEAG}, have invested in the electric vehicle charging market.
 Automotive players are also among the top charge point operators, including \textit{Tesla}, \textit{Volkswagen} (as \textit{Elli}), and various other carmakers through \textit{IONITY}.
 Retail chains such as \textit{Lidl}, \textit{Aldi}, \textit{Kaufland}, and \textit{Edeka} have built charging stations at their existing locations.
-Lastly, players from the fossil energy sector, such as \textit{Aral} with \textit{Aral Pulse} and \textit{Shell} through \textit{NewMotion}, are also among the top mobility operators in Germany.
+Lastly, players from the fossil energy sector, such as \textit{Aral} with \textit{Aral Pulse} and \textit{Shell} are also among the top CPOs in Germany.
 
 \iffalse
 \begin{figure}[t]
@@ -276,15 +279,17 @@ This concentration simplifies the planned security analysis of charging stations
 
 
 
-\label{sec:assumption-validation}
 \subsection{Validation of Extrapolation Assumptions}
+\label{sec:assumption-validation}
 
-The proposed methodology relies on two assumptions: (A1) charging stations from the same manufacturer provide the same set of communication capabilities, and (A2) charging stations operated by the same CPO are configured consistently within each manufacturer group. The data used for the validation can be found in the repository linked at the end of section \ref{sec:test-results}.
+The proposed methodology relies on two assumptions: (A1) charging stations from the same manufacturer provide the same set of communication capabilities, and (A2) charging stations operated by the same CPO are configured consistently within each manufacturer group. For the validation, the extrapolation dataset was expanded with additional charging stations selected to maximize diversity in manufacturers, installation years, and deployment locations in order to identify potential counterexamples to these assumptions. The data used for the validation can be found in the repository linked at the end of section \ref{sec:test-results}. In addition, existing data from \cite{szakaly_current_2025} was used to verify and extend our validation data with EVSE tests in Hungary, the UK, and Switzerland.
 
 \paragraph{Validation of A1 (manufacturer capability consistency).}
 To evaluate (A1), charging stations from multiple manufacturers (Alpitronic, ABB, Tritium, Compleo, Efacec, EKOenergetyka, ChargePoint) were analyzed across different model generations and installation years (2018--2024). In all observed cases, charging stations from the same manufacturer supported the same set of communication capabilities at the protocol level.
 
-In particular, no case was observed in which two charging stations from the same manufacturer differed in their capability to support TLS. However, differences in TLS activation were observed and are attributed to operator-side configuration and certificate provisioning.
+In particular, no case was observed in which two charging stations from the same manufacturer differed in their capability to support TLS. 
+% However, differences in TLS activation were observed and are attributed to operator-side configuration and certificate provisioning.
+Charging stations manufactured between 2018 and 2024 showed identical TLS capability within each manufacturer, including both older and newer hardware generations. This suggests that hardware revisions do not significantly affect the availability of the communication capabilities considered in this work.
 
 Additionally, analysis of publicly available firmware documentation \cite{alpitronic_gmbh_hyperdoc_nodate} indicates that different models of a major manufacturer share a common software platform and configuration interface, further supporting this assumption.
 
@@ -303,9 +308,10 @@ To further support this observation, measurement data from \cite{szakaly_current
 \paragraph{Limitations.}
 The validation is based on a finite number of sampled charging stations and may not capture all sources of variation. In particular, the following factors may influence the validity of the assumptions:
 \begin{itemize}
-    \item configuration changes over time (e.g., firmware updates or certificate rollouts),
+    \item configuration changes over time (e.g. certificate rollouts),
     \item regional differences within large CPOs,
-    \item temporary misconfigurations or partial deployments.
+    \item temporary misconfigurations or partial deployments,
+    \item underrepresented small CPOs.
 \end{itemize}
 
 Therefore, the extrapolation results should be interpreted as an approximation of the current deployment state rather than an exact measurement. Nevertheless, the high consistency observed across all tested samples suggests that large-scale charging networks are operated with highly standardized configurations, supporting the feasibility of the proposed methodology.
@@ -318,11 +324,11 @@ Therefore, the extrapolation results should be interpreted as an approximation o
 
 % TODO: remove MOs - only CPOs are relevant
 \begin{table}[ht]
-    \caption{Charging Station Manufacturers per Network}
+    \caption{Charging Station Manufacturers per Operator}
     \label{fig:network_manufacturers}
     \centering
     \begin{tabular}{l c c l c c}
-        Network & Points & Points (\%) & Manufacturer & Points (\%) \\
+        Operator & Points & Points (\%) & Manufacturer & Points (\%) \\
         \hline
         enbw & 7593 & 18.5 & alpitronic  & 96.1 \\
         & & & abb & 3.0 \\
@@ -411,7 +417,7 @@ edeka & 440 & 1.1 & compleo  & 84.1 \\
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Charging Station Testing Device} % Lukas
+\section{Charging Station Testing Device}
 To analyze the supported communication protocols and security mechanisms of CCS charging stations under real-world conditions, a dedicated charging station testing device was developed. The device is designed to emulate the EV-side communication behavior required for standardized high-level charging communication, while deliberately excluding any energy transfer functionality. This enables systematic, reproducible, and safe measurements of protocol support, TLS availability, and certificate deployment across different electric vehicle supply equipments (EVSE) without interacting with high-voltage components. The following subsections describe the hardware and software architecture of the testing device in detail.
 
 \subsection{Hardware Setup}
@@ -440,12 +446,12 @@ To systematically evaluate EVSE behavior under different communication and secur
     \item Protocol negotiation requests without TLS that advertise only DIN SPEC 70121
 \end{enumerate}
 
-The first test allows the detection of TLS support and the availability of certificates on the EVSE side. Tests 1, 2, and 4 check for HLC communication protocol availability. Test 3 checks for the EVSE's preferred communication protocol.
+The first test allows the detection of TLS support and the availability of certificates on the EVSE side. Tests 1, 2, and 4 check for HLC communication protocol availability. Test 3 identifies the specific communication protocol selected by the EVSE when the EV supports all available protocol options.
 
 All information relevant for protocol selection and security evaluation -- including the supported and selected communication standards, the availability of secured communication, and the use of digital certificates -- is exchanged during these early stages of the communication process. As no additional information required for the intended analysis is negotiated beyond this point, the test process is deliberately terminated after the successful completion of these steps. This controlled termination ensures that the charging session does not proceed to energy transfer, resulting in the desired behavior that the EVSE does not output charging voltage.
 
-\label{sec:test-results}
 \section{Test Results}
+\label{sec:test-results}
 Table \ref{fig:results} summarizes the observed protocol and security feature support across the analyzed CCS charging stations.
 As expected for CCS EVSEs, all tested charging stations implement DIN SPEC 70121 while most also support ISO 15118-2. In contrast, the practical use of TLS is limited.
 Although ISO 15118-2 allows TLS for secure communication, only a small fraction of the measured charging stations successfully established TLS-protected sessions. In most cases, TLS was either disabled or not operational.
