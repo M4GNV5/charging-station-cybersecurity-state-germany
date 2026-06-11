@@ -231,14 +231,6 @@ Of these 44313 charging points, another 3364 (or 7.6\%) do not have a charging s
 
 For each of these charging points, the charging station manufacturer, the model, the CPO operating the station, and the corresponding mobility operator were extracted.
 In most cases, the charge point operator is identical to the mobility operator handling the billing of charging sessions.
-However, some mobility operators do not operate all charging stations themselves, but instead allow third parties to register charging stations within their network. %
-% TODO, should be include the below? Or just ignore it?
-The largest of these is \textit{NewMotion}, which used to allow private individuals to register their publicly accessible charging stations, enabling others to use their infrastructure in exchange for a share of the profit.
-While in theory this means that charging stations in the \textit{NewMotion} network could differ in configuration, this mainly applies to slow AC charging stations.
-DC fast charging stations included in the \textit{NewMotion} network are mainly operated by Shell, which acquired \textit{NewMotion} in 2021.
-Additionally, there are at least three other mobility operators that do not run charging stations themselves, but allow third parties to register stations in their network: \textit{be.energised}, \textit{Ladenetz}, and \textit{innogy}.
-None of these networks advertise support for plug and charge, which makes the availability of security controls such as TLS in those charging stations unlikely.
-We later validate this assumption with some of the CPOs that use these networks.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -480,6 +472,18 @@ While in our dataset 27.4\% of charging spots support TLS, we assume the real-wo
 Due to the required effort and upfront cost, plug and charge is currently mainly supported by large charging point operators.
 While our dataset includes both large and small operators, the distribution is not proportional to the total number of charging points installed.
 Small CPOs left out of the dataset are expected to have an even lower rate of support for TLS.
+
+This expectation can be substantiated for a part of the remaining 48.1\% of charging points not covered by our extrapolation.
+While in most cases the CPO also acts as the mobility operator handling billing, several mobility operators -- \textit{NewMotion}, \textit{be.energised}, \textit{Ladenetz}, and \textit{innogy} -- do not operate charging stations themselves, but instead allow third parties, typically small CPOs, to register charging stations within their network.
+None of these networks advertise support for plug and charge, which makes the availability of security controls such as TLS in those charging stations unlikely.
+Our field tests of some CPOs that use these networks confirm this assumption.
+The same reasoning applies to the long tail of small CPOs and networks outside these mobility operator networks: each of them operates only a small number of charging stations, for which the integration effort and the one-time and recurring PKI fees required for plug and charge rarely pay off.
+We therefore expect the TLS deployment rate among the charging points outside our extrapolation scope to be considerably below the 27.4\% observed within it.
+
+As discussed above, this deployment gap is operational rather than technical: the hardware of all major manufacturers supports TLS, but enabling it requires certificate provisioning and trust management that many operators forgo.
+Regulatory incentives may close this gap in the future.
+The technical specifications adopted under the European Alternative Fuels Infrastructure Regulation (AFIR) \cite{european_parliament_regulation_2023} require newly deployed publicly accessible charging points to support ISO 15118-20 starting in 2027.
+Since ISO 15118-20 mandates the use of TLS, this requirement effectively enforces TLS deployment for new installations, although the existing infrastructure measured in this work remains unaffected.
 
 Apart from the extracted results shown in table \ref{fig:results} we are also publishing all raw data gathered from various charging stations including communication dumps as well as model information on github:
 \url{https://anonymous.4open.science/r/charging-station-tests-germany-28EC/}
